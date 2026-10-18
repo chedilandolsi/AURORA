@@ -3,6 +3,10 @@
   "outputDirectory": "dist/frontend/browser",
   "rewrites": [
     {
+      "source": "/health",
+      "destination": "https://aurora-backend-s66d.onrender.com/health"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "https://aurora-backend-s66d.onrender.com/api/$1"
     },

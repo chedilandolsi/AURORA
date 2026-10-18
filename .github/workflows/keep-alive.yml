@@ -1,0 +1,33 @@
+name: Aurora Keep-Alive Monitor
+
+on:
+  schedule:
+    # Run every 10 minutes to prevent Render free-tier sleep (15 min inactivity timeout)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    name: Ping Backend Health Endpoints
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Backend Direct Origin (/api/health)
+        run: |
+          echo "Pinging Render direct origin /api/health..."
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://aurora-backend-s66d.onrender.com/api/health || echo "FAILED")
+          echo "Render direct /api/health response code: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" != "200" ]; then
+            echo "Direct probe returned $HTTP_STATUS, retrying after 10s cold-start grace period..."
+            sleep 10
+            curl -i --max-time 60 https://aurora-backend-s66d.onrender.com/api/health
+          fi
+
+      - name: Ping Render Backend (/health)
+        run: |
+          echo "Pinging Render /health..."
+          curl -s -i --max-time 15 https://aurora-backend-s66d.onrender.com/health || true
+
+      - name: Ping Vercel Reverse Proxy (/api/health)
+        run: |
+          echo "Pinging Vercel reverse proxy /api/health..."
+          curl -s -i --max-time 15 https://aurora-creation-atelier.vercel.app/api/health || true

@@ -58,6 +58,15 @@ public class SecurityConfig {
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // Unauthenticated Health Probes & Keep-Alive Pingers (GET, HEAD, OPTIONS)
+                        .requestMatchers(
+                                "/health",
+                                "/health/**",
+                                "/api/health",
+                                "/api/health/**",
+                                "/actuator/health",
+                                "/actuator/health/**"
+                        ).permitAll()
                         // Public endpoints & static assets
                         .requestMatchers(
                                 "/",
@@ -83,7 +92,7 @@ public class SecurityConfig {
                                 "/login/oauth2/code/**"
                         ).permitAll()
                         // Public API endpoints
-                        .requestMatchers("/api/auth/**", "/api/health").permitAll()
+                        .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/payments/create-checkout-session").permitAll()
