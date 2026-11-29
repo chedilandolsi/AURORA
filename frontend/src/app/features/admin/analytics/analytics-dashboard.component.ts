@@ -16,10 +16,10 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-aurora-border/60">
         <div>
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             <span class="text-[11px] font-mono uppercase tracking-widest text-aurora-gold">Executive Intelligence &amp; Sales Matrix</span>
           </div>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-aurora-navy tracking-tight mt-1">
             Atelier Sales &amp; Revenue Analytics
           </h1>
           <p class="text-xs text-aurora-sand/60 mt-1">Real-time international financial metrics, volume trends, traffic sessions, and wooden mask leaderboard.</p>
@@ -36,7 +36,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
             [class.shadow-md]="selectedRange === r.value"
             [class.text-aurora-sand]="selectedRange !== r.value"
             [class.opacity-70]="selectedRange !== r.value"
-            [class.hover:text-white]="selectedRange !== r.value">
+            [class.hover:text-aurora-navy]="selectedRange !== r.value">
             {{ r.label }}
           </button>
         </div>
@@ -45,7 +45,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
       <!-- Loading State -->
       <div *ngIf="loading" class="py-28 text-center bg-aurora-card/40 rounded-3xl border border-aurora-border/40 backdrop-blur-sm">
         <div class="w-12 h-12 border-2 border-aurora-gold border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-        <p class="text-sm font-serif text-white">Aggregating Sales Records &amp; Calculating Matrix</p>
+        <p class="text-sm font-serif text-aurora-navy">Aggregating Sales Records &amp; Calculating Matrix</p>
         <p class="text-xs text-aurora-sand/50 mt-1">Reading PostgreSQL transactional tables and visitor event hooks...</p>
       </div>
 
@@ -55,17 +55,17 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           
           <!-- Card 1: Total Revenue -->
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-aurora-card via-aurora-card to-aurora-crimson/15 border border-aurora-gold/40 shadow-xl relative overflow-hidden group">
+          <div class="p-5 rounded-2xl bg-white border border-aurora-gold/40 shadow-xl relative overflow-hidden group">
             <div class="flex items-center justify-between text-xs text-aurora-gold mb-2 font-medium">
               <span>Total Revenue</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-aurora-gold/20 font-mono font-semibold">SETTLED</span>
             </div>
-            <div class="font-serif text-3xl font-bold text-white tracking-tight">
+            <div class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               €{{ (summary.totalRevenue || 0).toFixed(2) }}
             </div>
             <div class="text-[11px] text-aurora-sand/60 mt-2 flex items-center justify-between">
               <span>Gross: €{{ (summary.grossSales || 0).toFixed(2) }}</span>
-              <span class="text-emerald-400 font-semibold" *ngIf="hasOrders">Active</span>
+              <span class="text-emerald-700 font-semibold" *ngIf="hasOrders">Active</span>
               <span class="text-aurora-sand/40" *ngIf="!hasOrders">Awaiting Sales</span>
             </div>
           </div>
@@ -89,13 +89,13 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
           <div class="p-5 rounded-2xl bg-aurora-card border border-aurora-border shadow-xl relative overflow-hidden group">
             <div class="flex items-center justify-between text-xs text-aurora-sand/60 mb-2 font-medium">
               <span>Order Volume</span>
-              <span class="text-blue-400">📦</span>
+              <span class="text-blue-700">📦</span>
             </div>
-            <div class="font-serif text-3xl font-bold text-white tracking-tight">
+            <div class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               {{ summary.totalOrders || 0 }}
             </div>
             <div class="text-[11px] text-aurora-sand/50 mt-2">
-              <span *ngIf="hasOrders">From <strong class="text-white">{{ summary.totalCustomers }}</strong> collectors</span>
+              <span *ngIf="hasOrders">From <strong class="text-aurora-navy">{{ summary.totalCustomers }}</strong> collectors</span>
               <span *ngIf="!hasOrders" class="italic text-aurora-sand/40">Zero orders placed</span>
             </div>
           </div>
@@ -104,14 +104,14 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
           <div class="p-5 rounded-2xl bg-aurora-card border border-aurora-border shadow-xl relative overflow-hidden group">
             <div class="flex items-center justify-between text-xs text-aurora-sand/60 mb-2 font-medium">
               <span>Store Visits</span>
-              <span class="text-indigo-400">👁️</span>
+              <span class="text-indigo-700">👁️</span>
             </div>
-            <div class="font-serif text-3xl font-bold text-white tracking-tight">
+            <div class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               {{ summary.totalVisits || 0 }}
             </div>
             <div class="text-[11px] text-aurora-sand/50 mt-2 flex items-center justify-between">
               <span>{{ summary.uniqueVisitors || 0 }} unique</span>
-              <span class="font-mono text-emerald-400 font-semibold" *ngIf="summary.conversionRate > 0">
+              <span class="font-mono text-emerald-700 font-semibold" *ngIf="summary.conversionRate > 0">
                 {{ summary.conversionRate }}% conv.
               </span>
               <span class="text-aurora-sand/40" *ngIf="summary.conversionRate === 0">0% conv.</span>
@@ -122,9 +122,9 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
           <div class="p-5 rounded-2xl bg-aurora-card border border-aurora-border shadow-xl relative overflow-hidden group">
             <div class="flex items-center justify-between text-xs text-aurora-sand/60 mb-2 font-medium">
               <span>Low Inventory Alert</span>
-              <span class="text-amber-400">⚠️</span>
+              <span class="text-amber-700">⚠️</span>
             </div>
-            <div class="font-serif text-3xl font-bold" [class.text-amber-400]="summary.lowStockCount > 0" [class.text-white]="summary.lowStockCount === 0">
+            <div class="font-serif text-3xl font-bold" [class.text-amber-700]="summary.lowStockCount > 0" [class.text-white]="summary.lowStockCount === 0">
               {{ summary.lowStockCount || 0 }}
             </div>
             <div class="text-[11px] text-aurora-sand/50 mt-2">
@@ -158,11 +158,11 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
                   </span>
                   <span class="text-xs text-aurora-sand/50 font-serif italic">{{ summary.mostSoldProduct.woodType }}</span>
                 </div>
-                <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-aurora-navy mt-1">
                   {{ summary.mostSoldProduct.productName }}
                 </h2>
                 <p class="text-xs text-aurora-sand/60 mt-0.5">
-                  Generated <strong class="text-aurora-gold font-mono">€{{ (summary.mostSoldProduct.totalRevenue || 0).toFixed(2) }}</strong> across <strong class="text-white font-mono">{{ summary.mostSoldProduct.unitsSold }}</strong> consignments in selected timeframe.
+                  Generated <strong class="text-aurora-gold font-mono">€{{ (summary.mostSoldProduct.totalRevenue || 0).toFixed(2) }}</strong> across <strong class="text-aurora-navy font-mono">{{ summary.mostSoldProduct.unitsSold }}</strong> consignments in selected timeframe.
                 </p>
               </div>
             </div>
@@ -170,7 +170,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
             <div class="flex items-center gap-4 bg-aurora-darker/80 px-5 py-3 rounded-2xl border border-aurora-border/60 shrink-0">
               <div class="text-right">
                 <div class="text-[10px] text-aurora-sand/50 uppercase tracking-wider font-mono">Current Stock</div>
-                <div class="font-serif text-lg font-bold text-white flex items-center justify-end gap-1.5">
+                <div class="font-serif text-lg font-bold text-aurora-navy flex items-center justify-end gap-1.5">
                   <span>{{ summary.mostSoldProduct.stockRemaining }} units</span>
                   <span class="w-2 h-2 rounded-full" [class.bg-emerald-400]="summary.mostSoldProduct.stockRemaining > 3" [class.bg-amber-400]="summary.mostSoldProduct.stockRemaining <= 3"></span>
                 </div>
@@ -196,7 +196,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-aurora-gold/10 text-aurora-gold font-mono text-[10px] font-semibold uppercase tracking-wider mb-1">
                 <span>✦ Awaiting First Bestseller</span>
               </div>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-white">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-aurora-navy">
                 Artisanal Bestseller Spotlight
               </h3>
               <p class="text-xs text-aurora-sand/70 max-w-2xl mt-1 leading-relaxed">
@@ -219,7 +219,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
           <div class="lg:col-span-8 p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4 shadow-xl relative">
             <div class="flex items-center justify-between pb-3 border-b border-aurora-border/40">
               <div>
-                <h3 class="font-serif text-base font-bold text-white">Revenue Trajectory</h3>
+                <h3 class="font-serif text-base font-bold text-aurora-navy">Revenue Trajectory</h3>
                 <p class="text-[11px] text-aurora-sand/50">Settlement volume progression over {{ selectedRange.toLowerCase() }} timeline</p>
               </div>
               <div class="flex items-center gap-4 text-xs font-mono">
@@ -276,11 +276,11 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16l4-4 4 4 5-6" />
                 </svg>
               </div>
-              <h4 class="font-serif text-sm font-semibold text-white">No Revenue Activity Recorded</h4>
+              <h4 class="font-serif text-sm font-semibold text-aurora-navy">No Revenue Activity Recorded</h4>
               <p class="text-xs text-aurora-sand/60 max-w-md mt-1 leading-relaxed">
                 There are no completed sales recorded for this timeframe. The financial trajectory curve will calibrate automatically as transactions settle.
               </p>
-              <div class="mt-3 inline-flex items-center gap-2 text-[10px] font-mono text-emerald-400 bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-800/40">
+              <div class="mt-3 inline-flex items-center gap-2 text-[10px] font-mono text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                 <span>Ledger listening for customer checkout events</span>
               </div>
@@ -291,7 +291,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
           <!-- Category Sales Breakdown (4 cols) -->
           <div class="lg:col-span-4 p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4 shadow-xl flex flex-col justify-between">
             <div>
-              <h3 class="font-serif text-base font-bold text-white pb-3 border-b border-aurora-border/40">
+              <h3 class="font-serif text-base font-bold text-aurora-navy pb-3 border-b border-aurora-border/40">
                 Category Distribution
               </h3>
               <p class="text-[11px] text-aurora-sand/50 mt-1 mb-4">Volume split across artisanal carving lineages</p>
@@ -300,7 +300,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
               <div *ngIf="hasOrders" class="space-y-4">
                 <div *ngFor="let cat of summary.categoryBreakdown" class="space-y-1.5">
                   <div class="flex justify-between text-xs">
-                    <span class="font-medium text-white truncate">{{ cat.categoryName }}</span>
+                    <span class="font-medium text-aurora-navy truncate">{{ cat.categoryName }}</span>
                     <span class="font-mono text-aurora-gold font-semibold">{{ cat.percentage }}%</span>
                   </div>
                   <div class="w-full bg-aurora-darker rounded-full h-2 overflow-hidden border border-aurora-border/40">
@@ -319,7 +319,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
               <!-- Empty State for Categories: When Zero Orders Placed -->
               <div *ngIf="!hasOrders" class="py-8 px-4 text-center bg-aurora-darker/40 rounded-xl border border-dashed border-aurora-border/80">
                 <div class="text-2xl mb-2 text-aurora-gold">🏺</div>
-                <h5 class="font-serif text-xs font-semibold text-white">Awaiting Lineage Orders</h5>
+                <h5 class="font-serif text-xs font-semibold text-aurora-navy">Awaiting Lineage Orders</h5>
                 <p class="text-[11px] text-aurora-sand/60 mt-1">
                   Category distribution splits will dynamically populate as soon as customers purchase items across olive wood, cedar, and brass collections.
                 </p>
@@ -339,7 +339,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
         <div class="p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4 shadow-xl">
           <div class="flex items-center justify-between pb-3 border-b border-aurora-border/40">
             <div>
-              <h3 class="font-serif text-base font-bold text-white">Most Sold Masterpieces (Leaderboard)</h3>
+              <h3 class="font-serif text-base font-bold text-aurora-navy">Most Sold Masterpieces (Leaderboard)</h3>
               <p class="text-[11px] text-aurora-sand/50">Top requested mask carvings ranked by total international consignment volume</p>
             </div>
             <span class="text-xs text-aurora-gold font-mono">{{ summary.topSellingProducts.length || 0 }} Recorded</span>
@@ -370,19 +370,19 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
                         [src]="item.primaryImageUrl || 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=150&q=80'" 
                         [alt]="item.productName"
                         class="w-9 h-9 rounded-lg object-cover border border-aurora-border shrink-0 bg-aurora-darker" />
-                      <span class="font-serif font-semibold text-white">{{ item.productName }}</span>
+                      <span class="font-serif font-semibold text-aurora-navy">{{ item.productName }}</span>
                     </div>
                   </td>
                   <td class="py-3.5 px-4 text-aurora-sand/60">{{ item.woodType }}</td>
-                  <td class="py-3.5 px-4 text-center font-mono font-bold text-white">{{ item.unitsSold }}</td>
+                  <td class="py-3.5 px-4 text-center font-mono font-bold text-aurora-navy">{{ item.unitsSold }}</td>
                   <td class="py-3.5 px-4 text-right font-mono font-bold text-aurora-gold">€{{ (item.totalRevenue || 0).toFixed(2) }}</td>
                   <td class="py-3.5 px-4 text-center">
                     <span 
                       class="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold"
-                      [class.bg-emerald-950]="item.stockRemaining > 3"
-                      [class.text-emerald-400]="item.stockRemaining > 3"
-                      [class.bg-amber-950]="item.stockRemaining <= 3"
-                      [class.text-amber-400]="item.stockRemaining <= 3">
+                      [class.bg-emerald-50]="item.stockRemaining > 3"
+                      [class.text-emerald-700]="item.stockRemaining > 3"
+                      [class.bg-amber-50]="item.stockRemaining <= 3"
+                      [class.text-amber-700]="item.stockRemaining <= 3">
                       {{ item.stockRemaining }} left
                     </span>
                   </td>
@@ -398,7 +398,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
             </div>
-            <h4 class="font-serif text-base font-semibold text-white">No Sales Recorded Yet</h4>
+            <h4 class="font-serif text-base font-semibold text-aurora-navy">No Sales Recorded Yet</h4>
             <p class="text-xs text-aurora-sand/65 max-w-md mt-1.5 leading-relaxed">
               Your revenue and top-selling masks will appear here once customers start purchasing. Every handcrafted mask order will be ranked by volume and gross proceeds.
             </p>

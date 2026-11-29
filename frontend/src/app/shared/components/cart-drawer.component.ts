@@ -15,7 +15,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
     <div 
       *ngIf="cartService.isDrawerOpen() && !authService.currentUser()?.role?.includes('ADMIN')" 
       (click)="cartService.closeDrawer()" 
-      class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity">
+      class="fixed inset-0 bg-aurora-navy/40 backdrop-blur-sm z-50 transition-opacity">
     </div>
 
     <!-- Drawer Panel -->
@@ -36,14 +36,14 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               </svg>
             </div>
             <div>
-              <h3 class="font-serif text-lg font-bold text-white">Your Atelier Cart</h3>
+              <h3 class="font-serif text-lg font-bold text-aurora-navy">Your Atelier Cart</h3>
               <p class="text-xs text-aurora-sand/60">{{ cartService.itemCount() }} handcrafted {{ cartService.itemCount() === 1 ? 'mask' : 'masks' }}</p>
             </div>
           </div>
 
           <button 
             (click)="cartService.closeDrawer()" 
-            class="text-aurora-sand/60 hover:text-white p-2 rounded-lg hover:bg-aurora-darker transition-colors">
+            class="text-aurora-sand/60 hover:text-aurora-navy p-2 rounded-lg hover:bg-aurora-darker transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -54,7 +54,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <div class="bg-aurora-darker/60 px-6 py-3 border-b border-aurora-border/40">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="text-aurora-sand/70">
-              <span *ngIf="freeShippingRemaining() <= 0" class="text-emerald-400 font-semibold">✓ Free DHL Express Shipping unlocked!</span>
+              <span *ngIf="freeShippingRemaining() <= 0" class="text-emerald-700 font-semibold">✓ Free DHL Express Shipping unlocked!</span>
               <span *ngIf="freeShippingRemaining() > 0">
                 Add <strong class="text-aurora-gold">{{ formatRemaining() }}</strong> for Complimentary Worldwide DHL Express
               </span>
@@ -86,10 +86,10 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div class="flex-1 min-w-0 flex flex-col justify-between">
                 <div>
                   <div class="flex items-start justify-between gap-2">
-                    <h4 class="font-serif text-sm font-semibold text-white truncate">{{ item.product.name }}</h4>
+                    <h4 class="font-serif text-sm font-semibold text-aurora-navy truncate">{{ item.product.name }}</h4>
                     <button 
                       (click)="cartService.removeFromCart(item.product.id)" 
-                      class="text-aurora-sand/40 hover:text-rose-400 transition-colors">
+                      class="text-aurora-sand/40 hover:text-rose-700 transition-colors">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                       </svg>
@@ -103,13 +103,13 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                   <div class="flex items-center border border-aurora-border rounded-lg bg-aurora-darker/80 overflow-hidden">
                     <button 
                       (click)="cartService.updateQuantity(item.product.id, item.quantity - 1)" 
-                      class="px-2.5 py-1 text-aurora-sand/70 hover:text-white hover:bg-aurora-card transition-colors">
+                      class="px-2.5 py-1 text-aurora-sand/70 hover:text-aurora-navy hover:bg-aurora-card transition-colors">
                       -
                     </button>
-                    <span class="px-2.5 py-1 text-xs font-semibold text-white">{{ item.quantity }}</span>
+                    <span class="px-2.5 py-1 text-xs font-semibold text-aurora-navy">{{ item.quantity }}</span>
                     <button 
                       (click)="cartService.updateQuantity(item.product.id, item.quantity + 1)" 
-                      class="px-2.5 py-1 text-aurora-sand/70 hover:text-white hover:bg-aurora-card transition-colors"
+                      class="px-2.5 py-1 text-aurora-sand/70 hover:text-aurora-navy hover:bg-aurora-card transition-colors"
                       [disabled]="item.quantity >= item.product.stockQuantity">
                       +
                     </button>
@@ -132,7 +132,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
               </div>
-              <h4 class="font-serif text-lg text-white font-semibold">Your cart is empty</h4>
+              <h4 class="font-serif text-lg text-aurora-navy font-semibold">Your cart is empty</h4>
               <p class="text-xs text-aurora-sand/60 max-w-xs">
                 Explore our curated collection of century-old olive wood masks carved by Tunisian masters.
               </p>
@@ -151,15 +151,15 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <div class="space-y-2 text-xs">
             <div class="flex justify-between text-aurora-sand/70">
               <span>Subtotal</span>
-              <span class="font-medium text-white">{{ cartService.formattedSubtotal() }}</span>
+              <span class="font-medium text-aurora-navy">{{ cartService.formattedSubtotal() }}</span>
             </div>
             <div class="flex justify-between text-aurora-sand/70">
               <span>Worldwide DHL Express Shipping</span>
-              <span class="font-medium" [class.text-emerald-400]="cartService.formattedShipping() === 'FREE'" [class.text-white]="cartService.formattedShipping() !== 'FREE'">
+              <span class="font-medium" [class.text-emerald-700]="cartService.formattedShipping() === 'FREE'" [class.text-white]="cartService.formattedShipping() !== 'FREE'">
                 {{ cartService.formattedShipping() }}
               </span>
             </div>
-            <div class="flex justify-between text-sm font-semibold pt-2 border-t border-aurora-border/40 text-white">
+            <div class="flex justify-between text-sm font-semibold pt-2 border-t border-aurora-border/40 text-aurora-navy">
               <span>Total Estimated</span>
               <span class="text-aurora-gold font-bold text-base">{{ cartService.formattedTotal() }}</span>
             </div>
@@ -168,7 +168,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <div class="space-y-2">
             <button 
               (click)="goToCheckout()" 
-              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center justify-center gap-2">
+              class="w-full py-3.5 px-4 rounded-xl bg-aurora-navy hover:bg-aurora-navyHover text-white font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center justify-center gap-2">
               <span>Proceed to Checkout</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

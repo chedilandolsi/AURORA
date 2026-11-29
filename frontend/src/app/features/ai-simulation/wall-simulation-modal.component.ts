@@ -30,7 +30,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                   Virtual Wall Atelier
                 </span>
               </div>
-              <h2 class="font-serif text-lg sm:text-xl font-bold text-white tracking-tight">
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-aurora-navy tracking-tight">
                 Simulate <span class="text-aurora-gold italic font-normal">"{{ product.name }}"</span> on Your Wall
               </h2>
             </div>
@@ -38,7 +38,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
           <button 
             (click)="close.emit()" 
-            class="w-8 h-8 rounded-full bg-aurora-card border border-aurora-border hover:border-aurora-gold text-aurora-sand/70 hover:text-white flex items-center justify-center transition-colors">
+            class="w-8 h-8 rounded-full bg-aurora-card border border-aurora-border hover:border-aurora-gold text-aurora-sand/70 hover:text-aurora-navy flex items-center justify-center transition-colors">
             ✕
           </button>
         </div>
@@ -47,9 +47,9 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <div class="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 text-xs">
           
           <!-- Not Signed In Prompt -->
-          <div *ngIf="!authService.currentUser()" class="p-5 rounded-2xl bg-amber-950/40 border border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div *ngIf="!authService.currentUser()" class="p-5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="space-y-1 text-left">
-              <h4 class="font-serif font-bold text-white text-sm">Collector Sign-In Required</h4>
+              <h4 class="font-serif font-bold text-aurora-navy text-sm">Collector Sign-In Required</h4>
               <p class="text-aurora-sand/80 text-xs">
                 To prevent automated API exploitation and maintain zero operational costs, registered collectors receive <strong>3 free AI wall simulations</strong> each month.
               </p>
@@ -65,7 +65,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <span class="text-xl">📊</span>
               <div>
                 <span class="text-[10px] font-mono uppercase text-aurora-sand/50 block">Monthly Rate-Limited Quota</span>
-                <span class="font-medium text-white">
+                <span class="font-medium text-aurora-navy">
                   <strong class="text-aurora-gold">{{ quota?.remainingQuota ?? 3 }}</strong> of {{ quota?.monthlyQuota ?? 3 }} simulations remaining this calendar month
                 </span>
               </div>
@@ -89,7 +89,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 [alt]="product.name" 
                 class="w-12 h-14 object-cover rounded-xl border border-aurora-border" />
               <div>
-                <div class="font-serif font-bold text-white text-xs">{{ product.name }}</div>
+                <div class="font-serif font-bold text-aurora-navy text-xs">{{ product.name }}</div>
                 <div class="text-aurora-sand/60 text-[11px]">{{ product.woodType }} • Handcrafted in Kairouan</div>
               </div>
             </div>
@@ -137,7 +137,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                   📸
                 </div>
                 <div>
-                  <p class="font-serif text-base font-bold text-white">
+                  <p class="font-serif text-base font-bold text-aurora-navy">
                     Upload a Photo of Your Living Room or Gallery Wall
                   </p>
                   <p class="text-xs text-aurora-sand/60 mt-1 max-w-md mx-auto">
@@ -152,7 +152,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             </div>
 
             <!-- Error Banner -->
-            <div *ngIf="errorMessage" class="p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs">
+            <div *ngIf="errorMessage" class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
               {{ errorMessage }}
             </div>
 
@@ -161,13 +161,13 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               *ngIf="selectedFile && authService.currentUser()"
               (click)="runSimulation()" 
               [disabled]="loading || (quota && quota.remainingQuota <= 0)"
-              class="w-full py-4 rounded-2xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
+              class="w-full py-4 rounded-2xl bg-aurora-navy hover:bg-aurora-navyHover text-white font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
               <span *ngIf="!loading">Generate AI Wall Preview</span>
               <span *ngIf="loading">{{ loadingStepText }}</span>
               <div *ngIf="loading" class="w-4 h-4 border-2 border-aurora-darker border-t-transparent rounded-full animate-spin"></div>
             </button>
 
-            <div *ngIf="quota && quota.remainingQuota <= 0" class="text-center text-xs text-amber-400 font-mono">
+            <div *ngIf="quota && quota.remainingQuota <= 0" class="text-center text-xs text-amber-700 font-mono">
               ⚠️ You have used all 3 free simulations for this month. Quota resets on {{ quota.resetsAt | date:'mediumDate' }}.
             </div>
           </div>
@@ -183,24 +183,24 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 class="w-full max-h-[460px] object-contain mx-auto" />
 
               <!-- Overlay Watermark Tag -->
-              <div class="absolute bottom-4 left-4 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-aurora-gold/40 text-[10px] font-mono text-aurora-gold flex items-center gap-2">
+              <div class="absolute bottom-4 left-4 px-3 py-1.5 rounded-xl bg-aurora-navy/40 backdrop-blur-md border border-aurora-gold/40 text-[10px] font-mono text-aurora-gold flex items-center gap-2">
                 <span>✨ Aurora Virtual Atelier</span>
                 <span>•</span>
                 <span>{{ simulationResult.woodType }}</span>
               </div>
 
               <!-- View Switcher -->
-              <div class="absolute top-4 right-4 flex items-center gap-1.5 p-1 rounded-xl bg-black/70 backdrop-blur-md border border-aurora-border">
+              <div class="absolute top-4 right-4 flex items-center gap-1.5 p-1 rounded-xl bg-aurora-navy/40 backdrop-blur-md border border-aurora-border">
                 <button 
                   (click)="activeView = 'composite'"
                   class="px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition-all"
-                  [ngClass]="activeView === 'composite' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-white'">
+                  [ngClass]="activeView === 'composite' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-aurora-navy'">
                   AI Simulated Wall
                 </button>
                 <button 
                   (click)="activeView = 'original'"
                   class="px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition-all"
-                  [ngClass]="activeView === 'original' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-white'">
+                  [ngClass]="activeView === 'original' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-aurora-navy'">
                   Original Wall Photo
                 </button>
               </div>
@@ -212,14 +212,14 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 [href]="simulationResult.resultImageUrl" 
                 download="aurora-wall-simulation.png"
                 target="_blank"
-                class="py-3 px-4 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-center font-bold text-aurora-sand hover:text-white text-xs transition-colors flex items-center justify-center gap-2">
+                class="py-3 px-4 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-center font-bold text-aurora-sand hover:text-aurora-navy text-xs transition-colors flex items-center justify-center gap-2">
                 <span>⬇️</span>
                 <span>Save Wall Mockup</span>
               </a>
 
               <button 
                 (click)="resetSimulation()"
-                class="py-3 px-4 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-center font-bold text-aurora-sand hover:text-white text-xs transition-colors">
+                class="py-3 px-4 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-center font-bold text-aurora-sand hover:text-aurora-navy text-xs transition-colors">
                 Try Another Wall Photo
               </button>
 
@@ -243,7 +243,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             <span>Rate-limited to 3/month per collector</span>
           </div>
 
-          <button (click)="close.emit()" class="hover:text-white text-xs font-semibold">
+          <button (click)="close.emit()" class="hover:text-aurora-navy text-xs font-semibold">
             Close Preview
           </button>
         </div>

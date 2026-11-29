@@ -18,7 +18,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-aurora-border/60">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-widest text-aurora-gold">Catalog Operations</span>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-aurora-navy tracking-tight mt-1">
             Artisanal Mask Inventory (CRUD)
           </h1>
           <p class="text-xs text-aurora-sand/60 mt-1">Create, update, adjust stock levels, or permanently delete masterworks.</p>
@@ -26,7 +26,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
 
         <button 
           (click)="openCreateModal()" 
-          class="px-5 py-3 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center gap-2 self-start sm:self-auto">
+          class="px-5 py-3 rounded-xl bg-aurora-navy hover:bg-aurora-navyHover text-white font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center gap-2 self-start sm:self-auto">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
@@ -35,12 +35,12 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
       </div>
 
       <!-- Feedback Banner -->
-      <div *ngIf="feedbackMessage" class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs flex items-center justify-between shadow-lg animate-fadeIn">
+      <div *ngIf="feedbackMessage" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs flex items-center justify-between shadow-lg animate-fadeIn">
         <span class="flex items-center gap-2 font-medium">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
           {{ feedbackMessage }}
         </span>
-        <button (click)="feedbackMessage = ''" class="text-emerald-400 hover:text-white text-xs">✕</button>
+        <button (click)="feedbackMessage = ''" class="text-emerald-700 hover:text-aurora-navy text-xs">✕</button>
       </div>
 
       <!-- Search Toolbar -->
@@ -51,7 +51,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
             [(ngModel)]="searchQuery" 
             (keyup.enter)="loadProducts()"
             placeholder="Search mask name, olive wood, cedar..." 
-            class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
+            class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
           <button (click)="loadProducts()" class="absolute right-3 top-2.5 text-aurora-sand/50 hover:text-aurora-gold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -60,7 +60,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
         </div>
 
         <div class="text-xs text-aurora-sand/60">
-          Showing <strong class="text-white">{{ products.length }}</strong> masks in atelier
+          Showing <strong class="text-aurora-navy">{{ products.length }}</strong> masks in atelier
         </div>
       </div>
 
@@ -97,7 +97,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                       (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80'"
                       class="w-12 h-14 object-cover rounded-lg border border-aurora-border flex-shrink-0" />
                     <div>
-                      <p class="font-serif font-bold text-white text-sm hover:text-aurora-gold transition-colors">{{ product.name }}</p>
+                      <p class="font-serif font-bold text-aurora-navy text-sm hover:text-aurora-gold transition-colors">{{ product.name }}</p>
                       <p class="text-[10px] text-aurora-sand/40 font-mono">ID: {{ product.id.substring(0, 8) }}...</p>
                     </div>
                   </div>
@@ -106,10 +106,10 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 <!-- Category -->
                 <td class="py-3.5 px-4">
                   <div class="flex flex-col items-start gap-1.5">
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-aurora-darker border border-aurora-gold/40 text-white">
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-aurora-darker border border-aurora-gold/40 text-aurora-navy">
                       {{ product.categoryName }}
                     </span>
-                    <span *ngIf="product.isCategoryCover" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-aurora-crimson/20 border border-aurora-crimson/60 text-rose-200">
+                    <span *ngIf="product.isCategoryCover" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-aurora-crimsonSoft border border-aurora-crimson/25 text-aurora-crimson">
                       ★ Main Category Cover
                     </span>
                   </div>
@@ -117,13 +117,13 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
 
                 <!-- Wood & Dimensions -->
                 <td class="py-3.5 px-4 space-y-0.5">
-                  <p class="text-white font-medium">{{ product.woodType }}</p>
+                  <p class="text-aurora-navy font-medium">{{ product.woodType }}</p>
                   <p class="text-[11px] text-aurora-sand/50 font-mono">{{ product.dimensions }}</p>
                 </td>
 
                 <!-- Pricing -->
                 <td class="py-3.5 px-4 text-right space-y-0.5">
-                  <p class="font-mono font-bold text-white">€{{ product.priceEur.toFixed(2) }}</p>
+                  <p class="font-mono font-bold text-aurora-navy">€{{ product.priceEur.toFixed(2) }}</p>
                   <p class="font-mono text-[11px] text-aurora-sand/50">\${{ product.priceUsd.toFixed(2) }}</p>
                 </td>
 
@@ -133,15 +133,15 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                     <button 
                       (click)="adjustStock(product, -1)" 
                       [disabled]="product.stockQuantity <= 0"
-                      class="px-2 py-0.5 text-xs text-aurora-sand/60 hover:text-white disabled:opacity-30">
+                      class="px-2 py-0.5 text-xs text-aurora-sand/60 hover:text-aurora-navy disabled:opacity-30">
                       -
                     </button>
-                    <span class="px-2.5 py-0.5 font-mono font-bold text-xs" [class.text-amber-400]="product.stockQuantity <= 3" [class.text-white]="product.stockQuantity > 3">
+                    <span class="px-2.5 py-0.5 font-mono font-bold text-xs" [class.text-amber-700]="product.stockQuantity <= 3" [class.text-white]="product.stockQuantity > 3">
                       {{ product.stockQuantity }}
                     </span>
                     <button 
                       (click)="adjustStock(product, 1)" 
-                      class="px-2 py-0.5 text-xs text-aurora-sand/60 hover:text-white">
+                      class="px-2 py-0.5 text-xs text-aurora-sand/60 hover:text-aurora-navy">
                       +
                     </button>
                   </div>
@@ -151,10 +151,10 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 <td class="py-3.5 px-4 text-center">
                   <span 
                     class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider"
-                    [class.bg-emerald-950]="product.isActive"
-                    [class.text-emerald-400]="product.isActive"
-                    [class.bg-rose-950]="!product.isActive"
-                    [class.text-rose-400]="!product.isActive">
+                    [class.bg-emerald-50]="product.isActive"
+                    [class.text-emerald-700]="product.isActive"
+                    [class.bg-rose-50]="!product.isActive"
+                    [class.text-rose-700]="!product.isActive">
                     {{ product.isActive ? 'Active' : 'Archived' }}
                   </span>
                 </td>
@@ -172,7 +172,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
 
                   <button 
                     (click)="deleteProduct(product)"
-                    class="p-1.5 rounded-lg bg-aurora-darker hover:bg-rose-950/80 text-aurora-sand/50 hover:text-rose-400 transition-colors"
+                    class="p-1.5 rounded-lg bg-aurora-darker hover:bg-rose-50 text-aurora-sand/50 hover:text-rose-700 transition-colors"
                     title="Permanently Delete Mask">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -189,7 +189,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
             <div class="w-12 h-12 rounded-full bg-aurora-gold/10 border border-aurora-gold/30 flex items-center justify-center mx-auto mb-3 text-aurora-gold">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
             </div>
-            <p class="font-serif text-sm font-semibold text-white">No masks found in atelier inventory</p>
+            <p class="font-serif text-sm font-semibold text-aurora-navy">No masks found in atelier inventory</p>
             <p class="text-xs text-aurora-sand/60 mt-1">No items match your filter, or the catalog is awaiting its first handcrafted mask.</p>
             <button (click)="openCreateModal()" class="mt-4 px-4 py-2 rounded-xl bg-aurora-gold text-white font-bold text-xs">
               Catalog First Mask
@@ -199,14 +199,14 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
       </div>
 
       <!-- Add / Edit Mask Modal Dialog -->
-      <div *ngIf="showModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div *ngIf="showModal" class="fixed inset-0 bg-aurora-navy/45 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
           
           <div class="flex items-center justify-between pb-4 border-b border-aurora-border/60">
-            <h3 class="font-serif text-xl font-bold text-white">
+            <h3 class="font-serif text-xl font-bold text-aurora-navy">
               {{ editingProduct ? 'Edit Artisan Mask Specifications' : 'Catalog New Handcrafted Mask' }}
             </h3>
-            <button (click)="closeModal()" class="text-aurora-sand/50 hover:text-white p-1 rounded-lg">
+            <button (click)="closeModal()" class="text-aurora-sand/50 hover:text-aurora-navy p-1 rounded-lg">
               ✕
             </button>
           </div>
@@ -221,7 +221,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="text" 
                   formControlName="name" 
                   placeholder="The Oracle of Dougga" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <!-- Category -->
@@ -229,7 +229,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 <label class="block text-xs text-aurora-sand/70 mb-1">Lineage Category *</label>
                 <select 
                   formControlName="categoryId" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold">
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold">
                   <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
                 </select>
               </div>
@@ -242,7 +242,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 type="text" 
                 formControlName="shortDescription" 
                 placeholder="Hand-carved ancestral Berber tribal mask..." 
-                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
             </div>
 
             <!-- Detailed Description -->
@@ -252,7 +252,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 formControlName="detailedDescription" 
                 rows="3" 
                 placeholder="Sculpted from a single block of century-old olive wood root in Kairouan..." 
-                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold"></textarea>
+                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold"></textarea>
             </div>
 
             <!-- Wood Type & Dimensions -->
@@ -263,7 +263,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="text" 
                   formControlName="woodType" 
                   placeholder="Ancient Olive Wood" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <div>
@@ -272,7 +272,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="text" 
                   formControlName="dimensions" 
                   placeholder="48cm x 24cm x 11cm" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <div>
@@ -281,7 +281,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="number" 
                   formControlName="weightGrams" 
                   placeholder="2400" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
             </div>
 
@@ -293,7 +293,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="number" 
                   formControlName="priceEur" 
                   placeholder="340.00" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <div>
@@ -302,7 +302,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="number" 
                   formControlName="priceUsd" 
                   placeholder="370.00" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <div>
@@ -311,7 +311,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="number" 
                   formControlName="discountPercentage" 
                   placeholder="0" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
 
               <div>
@@ -320,7 +320,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                   type="number" 
                   formControlName="stockQuantity" 
                   placeholder="5" 
-                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                  class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
               </div>
             </div>
 
@@ -350,7 +350,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                       [class.border-aurora-gold]="i === 0"
                       [class.border-aurora-border]="i !== 0">
                       
-                      <div class="relative w-full h-24 rounded-lg overflow-hidden bg-black/40">
+                      <div class="relative w-full h-24 rounded-lg overflow-hidden bg-aurora-darker">
                         <img [src]="url | imageUrl" alt="Mask Angle" class="w-full h-full object-cover" />
                         <span *ngIf="i === 0" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-aurora-gold text-white font-bold text-[9px] uppercase tracking-wider shadow">
                           Primary
@@ -370,7 +370,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                         <button 
                           type="button" 
                           (click)="removeImage(i)" 
-                          class="text-rose-400 hover:text-rose-300 p-0.5 rounded hover:bg-rose-500/10 transition-colors"
+                          class="text-rose-700 hover:text-rose-700 p-0.5 rounded hover:bg-rose-500/10 transition-colors"
                           title="Remove Angle">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
@@ -401,7 +401,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <p class="text-xs text-white font-medium">Click to select one or multiple artisanal mask photographs</p>
+                  <p class="text-xs text-aurora-navy font-medium">Click to select one or multiple artisanal mask photographs</p>
                   <p class="text-[10px] text-aurora-sand/50 mt-1">Multi-selection supported (Front, Profile, Grain) • JPEG, PNG, WebP or GIF up to 10MB each</p>
                 </div>
 
@@ -412,7 +412,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 </div>
 
                 <!-- Error Notice -->
-                <div *ngIf="imageUploadError" class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[11px]">
+                <div *ngIf="imageUploadError" class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-200 text-rose-700 text-[11px]">
                   {{ imageUploadError }}
                 </div>
 
@@ -422,7 +422,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                     #customUrlInput
                     type="url" 
                     placeholder="Or paste custom image URL (e.g. Unsplash or /uploads/)..." 
-                    class="flex-1 bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                    class="flex-1 bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
                   <button 
                     type="button" 
                     (click)="addCustomUrl(customUrlInput.value); customUrlInput.value=''" 
@@ -437,12 +437,12 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
             <!-- Visibility & Homepage Placement Toggles -->
             <div class="space-y-3 pt-2">
               <div class="flex flex-wrap items-center gap-6">
-                <label class="flex items-center gap-2 cursor-pointer text-xs text-white">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-aurora-navy">
                   <input type="checkbox" formControlName="isFeatured" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
                   <span>Feature in Homepage Spotlight</span>
                 </label>
 
-                <label class="flex items-center gap-2 cursor-pointer text-xs text-white">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-aurora-navy">
                   <input type="checkbox" formControlName="isActive" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
                   <span>Active in Public Store</span>
                 </label>
@@ -453,9 +453,9 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                 <input
                   type="checkbox"
                   formControlName="isCategoryCover"
-                  class="mt-0.5 w-4 h-4 rounded bg-aurora-card border-aurora-border text-aurora-crimson accent-[#cb203a] focus:ring-0" />
+                  class="mt-0.5 w-4 h-4 rounded bg-aurora-card border-aurora-border text-aurora-crimson accent-[#121943] focus:ring-0" />
                 <div>
-                  <span class="block text-xs font-semibold text-white">Set as main cover for this category</span>
+                  <span class="block text-xs font-semibold text-aurora-navy">Set as main cover for this category</span>
                   <span class="block text-[11px] text-aurora-sand/60 mt-0.5">
                     Displays this mask as the featured cover image under &ldquo;3 Mask Lineages&rdquo; on the homepage (automatically unsets any previous cover in the same category).
                   </span>

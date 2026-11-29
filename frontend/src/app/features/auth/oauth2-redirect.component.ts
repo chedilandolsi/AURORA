@@ -11,7 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
     <div class="bg-aurora-dark min-h-screen flex items-center justify-center">
       <div class="text-center space-y-4">
         <div class="w-12 h-12 border-3 border-aurora-gold border-t-transparent rounded-full animate-spin mx-auto"></div>
-        <p class="font-serif text-lg text-white">Completing Google Authentication...</p>
+        <p class="font-serif text-lg text-aurora-navy">Completing Google Authentication...</p>
         <p class="text-xs text-aurora-sand/60">Securing your session in the Aurora Atelier</p>
       </div>
     </div>

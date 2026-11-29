@@ -16,7 +16,7 @@ import { OrderResponse } from '../../core/models/order.models';
         <!-- Loading State -->
         <div *ngIf="loading" class="py-20">
           <div class="w-12 h-12 border-3 border-aurora-gold border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <h2 class="font-serif text-xl text-white">Verifying Order Confirmation...</h2>
+          <h2 class="font-serif text-xl text-aurora-navy">Verifying Order Confirmation...</h2>
           <p class="text-xs text-aurora-sand/60 mt-1">Contacting atelier in Tunisia to confirm order record</p>
         </div>
 
@@ -25,17 +25,17 @@ import { OrderResponse } from '../../core/models/order.models';
           
           <!-- Top Badge: Confirmed vs Pending Confirmation -->
           <div class="text-center space-y-3 pb-6 border-b border-aurora-border/60">
-            <div *ngIf="order.status === 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto text-2xl">
+            <div *ngIf="order.status === 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-amber-50 border border-amber-300 text-amber-700 flex items-center justify-center mx-auto text-2xl">
               ⏳
             </div>
-            <div *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+            <div *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
               ✓
             </div>
 
-            <h1 *ngIf="order.status === 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-white tracking-tight">
+            <h1 *ngIf="order.status === 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               Payment Settled — Atelier Review in Progress
             </h1>
-            <h1 *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-white tracking-tight">
+            <h1 *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               Order Confirmed &amp; In Preparation
             </h1>
 
@@ -47,7 +47,7 @@ import { OrderResponse } from '../../core/models/order.models';
             </p>
 
             <div class="inline-block px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-gold/30 text-xs font-mono text-aurora-gold mt-2">
-              Order Reference: <strong class="text-white">{{ order.orderNumber }}</strong>
+              Order Reference: <strong class="text-aurora-navy">{{ order.orderNumber }}</strong>
             </div>
           </div>
 
@@ -55,7 +55,7 @@ import { OrderResponse } from '../../core/models/order.models';
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
             <div class="p-4 rounded-xl bg-aurora-darker border border-aurora-border/60 space-y-2">
               <span class="text-aurora-sand/50 block font-serif uppercase tracking-wider text-[10px]">Shipping Destination</span>
-              <p class="text-white font-medium">{{ order.customerName }}</p>
+              <p class="text-aurora-navy font-medium">{{ order.customerName }}</p>
               <p class="text-aurora-sand/70">{{ order.shippingAddressLine1 }}</p>
               <p *ngIf="order.shippingAddressLine2" class="text-aurora-sand/70">{{ order.shippingAddressLine2 }}</p>
               <p class="text-aurora-sand/70">{{ order.shippingCity }}, {{ order.shippingPostalCode }}</p>
@@ -64,13 +64,13 @@ import { OrderResponse } from '../../core/models/order.models';
 
             <div class="p-4 rounded-xl bg-aurora-darker border border-aurora-border/60 space-y-2">
               <span class="text-aurora-sand/50 block font-serif uppercase tracking-wider text-[10px]">Settlement &amp; Courier</span>
-              <p class="text-white font-medium">
+              <p class="text-aurora-navy font-medium">
                 Gateway: 
-                <span class="text-emerald-400 font-bold">{{ order.paymentMethod || 'STRIPE' }}</span>
+                <span class="text-emerald-700 font-bold">{{ order.paymentMethod || 'STRIPE' }}</span>
               </p>
-              <p class="text-aurora-sand/70">Lifecycle Status: <span class="text-amber-400 font-semibold font-mono">{{ order.status }}</span></p>
+              <p class="text-aurora-sand/70">Lifecycle Status: <span class="text-amber-700 font-semibold font-mono">{{ order.status }}</span></p>
               <p class="text-aurora-sand/70">Currency: {{ order.currency }}</p>
-              <p class="text-white font-serif font-bold text-base mt-2">
+              <p class="text-aurora-navy font-serif font-bold text-base mt-2">
                 Total: {{ order.currency === 'USD' ? '$' : '€' }}{{ order.totalAmount.toFixed(2) }}
               </p>
               <p class="text-[11px] text-aurora-gold">Updates will be emailed to: {{ order.customerEmail }}</p>
@@ -79,11 +79,11 @@ import { OrderResponse } from '../../core/models/order.models';
 
           <!-- Items Ordered -->
           <div class="space-y-3">
-            <h3 class="font-serif text-sm font-semibold text-white uppercase tracking-wider">Masks In This Consignment</h3>
+            <h3 class="font-serif text-sm font-semibold text-aurora-navy uppercase tracking-wider">Masks In This Consignment</h3>
             <div class="divide-y divide-aurora-border/40 border border-aurora-border/60 rounded-xl overflow-hidden">
               <div *ngFor="let item of order.items" class="p-3.5 bg-aurora-darker flex justify-between items-center text-xs">
                 <div>
-                  <h4 class="font-serif font-semibold text-white">{{ item.productName }}</h4>
+                  <h4 class="font-serif font-semibold text-aurora-navy">{{ item.productName }}</h4>
                   <p class="text-[11px] text-aurora-sand/50">{{ item.productWoodType }} • Qty: {{ item.quantity }}</p>
                 </div>
                 <span class="font-mono font-bold text-aurora-gold">
@@ -104,12 +104,12 @@ import { OrderResponse } from '../../core/models/order.models';
             <div class="flex gap-3 w-full sm:w-auto">
               <a 
                 routerLink="/" 
-                class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-xs text-aurora-sand hover:text-white font-semibold transition-colors text-center">
+                class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-xs text-aurora-sand hover:text-aurora-navy font-semibold transition-colors text-center">
                 Atelier Home
               </a>
               <a 
                 routerLink="/catalog" 
-                class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-xs text-aurora-sand hover:text-white font-semibold transition-colors text-center">
+                class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-aurora-card hover:bg-aurora-cardHover border border-aurora-border text-xs text-aurora-sand hover:text-aurora-navy font-semibold transition-colors text-center">
                 Catalog
               </a>
             </div>

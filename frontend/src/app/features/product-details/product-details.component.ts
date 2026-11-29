@@ -45,7 +45,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
             <div class="relative h-[480px] sm:h-[580px] rounded-3xl overflow-hidden bg-aurora-card border border-aurora-border shadow-2xl group select-none">
               
               <!-- Active Image with Smooth Crossfade & Micro-Zoom on Hover -->
-              <div class="w-full h-full overflow-hidden flex items-center justify-center bg-black/40">
+              <div class="w-full h-full overflow-hidden flex items-center justify-center bg-aurora-darker">
                 <img 
                   [src]="activeImageUrl | imageUrl" 
                   [alt]="product.name" 
@@ -59,24 +59,24 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
 
               <!-- Top Left: Category & Angle Counter -->
               <div class="absolute top-4 left-4 flex items-center gap-2 z-10 pointer-events-none">
-                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-aurora-gold border border-white/10 shadow-lg">
+                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-aurora-navy border border-aurora-border shadow-sm">
                   {{ product.categoryName }}
                 </span>
-                <span *ngIf="galleryImages.length > 1" class="px-2.5 py-1 rounded-full text-[10px] font-mono text-white/80 bg-black/50 backdrop-blur-md border border-white/10">
+                <span *ngIf="galleryImages.length > 1" class="px-2.5 py-1 rounded-full text-[10px] font-mono text-aurora-navy bg-white/90 backdrop-blur-md border border-aurora-border shadow-sm">
                   Angle {{ activeImageIndex + 1 }} / {{ galleryImages.length }}
                 </span>
               </div>
 
               <!-- Top Right: Discount Badge & Grain Inspect Button -->
               <div class="absolute top-4 right-4 flex items-center gap-2 z-10">
-                <span *ngIf="product.discountPercentage > 0" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-aurora-crimsonDeep to-aurora-crimsonLight text-white shadow-lg animate-pulse">
+                <span *ngIf="product.discountPercentage > 0" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-aurora-crimson text-white shadow-sm">
                   -{{ product.discountPercentage }}% Collector Privilege
                 </span>
 
                 <button 
                   type="button"
                   (click)="openFullscreenZoom()" 
-                  class="w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all hover:scale-105 shadow-xl"
+                  class="w-9 h-9 rounded-full bg-white/95 hover:bg-aurora-navy backdrop-blur-md border border-aurora-border text-aurora-navy hover:text-white flex items-center justify-center transition-all hover:scale-105 shadow-md"
                   title="Inspect Wood Grain Fullscreen">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
                 </button>
@@ -84,11 +84,11 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
 
               <!-- Bottom Bar: Certified Authenticity Tag -->
               <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-none">
-                <span class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-aurora-darker/90 text-aurora-gold border border-aurora-border/80 backdrop-blur-md shadow-lg">
+                <span class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/95 text-aurora-navy border border-aurora-border backdrop-blur-md shadow-sm">
                   Certified Natural Tunisian Woodcraft
                 </span>
 
-                <span class="text-[10px] font-mono text-aurora-sand/60 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/5 hidden sm:inline-block">
+                <span class="text-[10px] font-mono text-aurora-navy bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-aurora-border shadow-sm hidden sm:inline-block">
                   Click to inspect wood grain
                 </span>
               </div>
@@ -98,13 +98,13 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                 <button 
                   type="button"
                   (click)="prevImage(); $event.stopPropagation()" 
-                  class="w-10 h-10 rounded-full bg-black/70 hover:bg-black/95 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl backdrop-blur-md">
+                  class="w-10 h-10 rounded-full bg-white/95 hover:bg-aurora-navy text-aurora-navy hover:text-white flex items-center justify-center border border-aurora-border pointer-events-auto transition-all hover:scale-105 shadow-md backdrop-blur-md">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <button 
                   type="button"
                   (click)="nextImage(); $event.stopPropagation()" 
-                  class="w-10 h-10 rounded-full bg-black/70 hover:bg-black/95 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl backdrop-blur-md">
+                  class="w-10 h-10 rounded-full bg-white/95 hover:bg-aurora-navy text-aurora-navy hover:text-white flex items-center justify-center border border-aurora-border pointer-events-auto transition-all hover:scale-105 shadow-md backdrop-blur-md">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
               </div>
@@ -117,7 +117,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                 <button 
                   *ngFor="let img of galleryImages; let i = index" 
                   (click)="setActiveImage(i)" 
-                  class="group relative w-20 sm:w-24 h-24 sm:h-28 rounded-2xl overflow-hidden border-2 flex-shrink-0 transition-all duration-300 transform bg-black/30 hover:opacity-100 hover:scale-105"
+                  class="group relative w-20 sm:w-24 h-24 sm:h-28 rounded-2xl overflow-hidden border-2 flex-shrink-0 transition-all duration-300 transform bg-aurora-darker hover:opacity-100 hover:scale-105"
                   [class.border-aurora-gold]="activeImageIndex === i"
                   [class.ring-2]="activeImageIndex === i"
                   [class.ring-aurora-gold]="activeImageIndex === i"
@@ -129,7 +129,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                   <img [src]="img.imageUrl | imageUrl" [alt]="img.altText || product.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   
                   <!-- Angle number badge -->
-                  <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/70 text-[9px] font-mono text-white/90 backdrop-blur-sm">
+                  <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-aurora-navy/40 text-[9px] font-mono text-white/90 backdrop-blur-sm">
                     {{ i + 1 }}
                   </span>
                 </button>
@@ -152,7 +152,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                 </span>
               </div>
 
-              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-navy tracking-tight leading-tight">
                 {{ product.name }}
               </h1>
             </div>
@@ -162,7 +162,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
               <div>
                 <span class="text-xs text-aurora-sand/50 block">Investment Value (Includes Export Customs)</span>
                 <div class="flex items-baseline gap-3 mt-1">
-                  <span class="font-serif text-3xl font-bold text-white">
+                  <span class="font-serif text-3xl font-bold text-aurora-navy">
                     {{ currencyService.formatPrice(product.discountedPriceEur, product.discountedPriceUsd) }}
                   </span>
                   <span *ngIf="product.discountPercentage > 0" class="text-sm text-aurora-sand/40 line-through">
@@ -199,19 +199,19 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
             <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-aurora-card border border-aurora-border text-xs">
               <div>
                 <span class="text-aurora-sand/50 block text-[10px] uppercase tracking-wider">Wood Type</span>
-                <span class="text-white font-medium">{{ product.woodType }}</span>
+                <span class="text-aurora-navy font-medium">{{ product.woodType }}</span>
               </div>
               <div>
                 <span class="text-aurora-sand/50 block text-[10px] uppercase tracking-wider">Dimensions</span>
-                <span class="text-white font-mono">{{ product.dimensions }}</span>
+                <span class="text-aurora-navy font-mono">{{ product.dimensions }}</span>
               </div>
               <div *ngIf="product.weightGrams">
                 <span class="text-aurora-sand/50 block text-[10px] uppercase tracking-wider">Weight</span>
-                <span class="text-white font-mono">{{ (product.weightGrams / 1000).toFixed(2) }} kg</span>
+                <span class="text-aurora-navy font-mono">{{ (product.weightGrams / 1000).toFixed(2) }} kg</span>
               </div>
               <div>
                 <span class="text-aurora-sand/50 block text-[10px] uppercase tracking-wider">Provenance</span>
-                <span class="text-white">Kairouan / Sfax, Tunisia</span>
+                <span class="text-aurora-navy">Kairouan / Sfax, Tunisia</span>
               </div>
             </div>
 
@@ -237,16 +237,16 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                   <button 
                     (click)="decreaseQuantity()" 
                     [disabled]="quantity <= 1"
-                    class="w-10 h-10 rounded-lg flex items-center justify-center text-aurora-sand hover:text-white disabled:opacity-30 transition-colors">
+                    class="w-10 h-10 rounded-lg flex items-center justify-center text-aurora-sand hover:text-aurora-navy disabled:opacity-30 transition-colors">
                     -
                   </button>
-                  <span class="w-12 text-center font-mono font-bold text-white text-sm">
+                  <span class="w-12 text-center font-mono font-bold text-aurora-navy text-sm">
                     {{ quantity }}
                   </span>
                   <button 
                     (click)="increaseQuantity()" 
                     [disabled]="quantity >= product.stockQuantity"
-                    class="w-10 h-10 rounded-lg flex items-center justify-center text-aurora-sand hover:text-white disabled:opacity-30 transition-colors">
+                    class="w-10 h-10 rounded-lg flex items-center justify-center text-aurora-sand hover:text-aurora-navy disabled:opacity-30 transition-colors">
                     +
                   </button>
                 </div>
@@ -267,19 +267,19 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
               <button 
                 (click)="buyNow()"
                 [disabled]="product.stockQuantity <= 0"
-                class="w-full py-3.5 px-6 rounded-xl bg-aurora-card/80 hover:bg-aurora-card border border-aurora-border hover:border-aurora-gold/50 text-white font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40">
+                class="w-full py-3.5 px-6 rounded-xl bg-aurora-card/80 hover:bg-aurora-card border border-aurora-border hover:border-aurora-gold/50 text-aurora-navy font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-40">
                 Instant International Checkout
               </button>
 
               <!-- AI Wall Simulation CTA -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-aurora-crimson/20 via-aurora-navy/40 to-transparent border border-aurora-gold/50 flex items-center justify-between gap-4 shadow-lg shadow-aurora-gold/5">
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-aurora-darker via-white to-aurora-crimsonSoft/40 border border-aurora-gold/50 flex items-center justify-between gap-4 shadow-lg shadow-aurora-gold/5">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-aurora-gold/20 border border-aurora-gold/40 text-aurora-gold flex items-center justify-center text-lg shadow-inner">
                     ✨
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
-                      <h4 class="font-serif font-bold text-white text-xs">Simulate On Your Wall</h4>
+                      <h4 class="font-serif font-bold text-aurora-navy text-xs">Simulate On Your Wall</h4>
                       <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-aurora-gold/20 text-aurora-gold border border-aurora-gold/30">AI Spatial</span>
                     </div>
                     <p class="text-[11px] text-aurora-sand/70 mt-0.5">Upload a photo of your room to preview this mask in real space.</p>
@@ -332,22 +332,22 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
         <!-- Lightbox Header -->
         <div class="w-full max-w-6xl flex items-center justify-between text-white pb-4 z-20" (click)="$event.stopPropagation()">
           <div>
-            <h4 class="font-serif text-xl font-bold">{{ product.name }}</h4>
-            <p class="text-xs text-aurora-gold font-mono">{{ product.woodType }} • Angle {{ activeImageIndex + 1 }} of {{ galleryImages.length }}</p>
+            <h4 class="font-serif text-xl font-bold text-white">{{ product.name }}</h4>
+            <p class="text-xs text-white/75 font-mono">{{ product.woodType }} • Angle {{ activeImageIndex + 1 }} of {{ galleryImages.length }}</p>
           </div>
 
           <div class="flex items-center gap-3">
             <button 
               type="button" 
               (click)="toggleZoomScale()" 
-              class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono text-white transition-colors">
+              class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-mono text-white transition-colors">
               Zoom: {{ zoomScale }}x
             </button>
 
             <button 
               type="button" 
               (click)="closeFullscreenZoom()" 
-              class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all">
+              class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center transition-all">
               ✕
             </button>
           </div>
@@ -366,13 +366,13 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
             <button 
               type="button" 
               (click)="prevImage(); $event.stopPropagation()" 
-              class="w-12 h-12 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl">
+              class="w-12 h-12 rounded-full bg-aurora-navy/40 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
             <button 
               type="button" 
               (click)="nextImage(); $event.stopPropagation()" 
-              class="w-12 h-12 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl">
+              class="w-12 h-12 rounded-full bg-aurora-navy/40 hover:bg-black/90 text-white flex items-center justify-center border border-white/20 pointer-events-auto transition-transform hover:scale-110 shadow-2xl">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>

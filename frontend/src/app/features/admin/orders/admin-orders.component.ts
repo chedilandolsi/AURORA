@@ -16,7 +16,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-aurora-border/60">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-widest text-aurora-gold">Artisanal Operations &amp; Logistics</span>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-aurora-navy tracking-tight mt-1">
             Order Fulfillment &amp; DHL Dispatch FSM
           </h1>
           <p class="text-xs text-aurora-sand/60 mt-1">
@@ -26,7 +26,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
 
         <button 
           (click)="loadOrders()" 
-          class="px-4 py-2.5 rounded-xl bg-aurora-card border border-aurora-border text-aurora-sand hover:text-white text-xs font-semibold flex items-center gap-2 self-start sm:self-auto hover:bg-aurora-cardHover transition-colors">
+          class="px-4 py-2.5 rounded-xl bg-aurora-card border border-aurora-border text-aurora-sand hover:text-aurora-navy text-xs font-semibold flex items-center gap-2 self-start sm:self-auto hover:bg-aurora-cardHover transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" [class.animate-spin]="loading">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -36,34 +36,34 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
 
       <!-- Feedback / Notification Banner -->
       <div *ngIf="feedbackMessage" class="p-3.5 rounded-xl border text-xs flex items-center justify-between shadow-lg animate-fadeIn"
-        [ngClass]="feedbackType === 'success' ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300' : 'bg-rose-950/60 border-rose-500/40 text-rose-300'">
+        [ngClass]="feedbackType === 'success' ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700'">
         <span class="flex items-center gap-2 font-medium">
           <span *ngIf="feedbackType === 'success'">✓</span>
           <span *ngIf="feedbackType === 'error'">⚠</span>
           {{ feedbackMessage }}
         </span>
-        <button (click)="feedbackMessage = ''" class="hover:text-white text-xs">✕</button>
+        <button (click)="feedbackMessage = ''" class="hover:text-aurora-navy text-xs">✕</button>
       </div>
 
       <!-- KPI Summary Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <div (click)="selectFilter(null)" class="cursor-pointer p-4 rounded-2xl bg-aurora-card border border-aurora-border hover:border-aurora-gold/50 transition-all">
           <span class="text-[10px] font-mono text-aurora-sand/50 uppercase tracking-wider block">Total Orders</span>
-          <div class="text-2xl font-serif font-bold text-white mt-1">{{ allOrders.length }}</div>
+          <div class="text-2xl font-serif font-bold text-aurora-navy mt-1">{{ allOrders.length }}</div>
         </div>
 
         <div (click)="selectFilter('PENDING_CONFIRMATION')" class="cursor-pointer p-4 rounded-2xl bg-aurora-card border transition-all"
-          [class.border-amber-500]="activeFilter === 'PENDING_CONFIRMATION'"
+          [class.border-amber-300]="activeFilter === 'PENDING_CONFIRMATION'"
           [class.border-aurora-border]="activeFilter !== 'PENDING_CONFIRMATION'">
-          <span class="text-[10px] font-mono text-amber-400 uppercase tracking-wider block">Pending Review</span>
-          <div class="text-2xl font-serif font-bold text-amber-400 mt-1">{{ countByStatus('PENDING_CONFIRMATION') }}</div>
+          <span class="text-[10px] font-mono text-amber-700 uppercase tracking-wider block">Pending Review</span>
+          <div class="text-2xl font-serif font-bold text-amber-700 mt-1">{{ countByStatus('PENDING_CONFIRMATION') }}</div>
         </div>
 
         <div (click)="selectFilter('CONFIRMED')" class="cursor-pointer p-4 rounded-2xl bg-aurora-card border transition-all"
-          [class.border-blue-500]="activeFilter === 'CONFIRMED'"
+          [class.border-blue-200]="activeFilter === 'CONFIRMED'"
           [class.border-aurora-border]="activeFilter !== 'CONFIRMED'">
-          <span class="text-[10px] font-mono text-blue-400 uppercase tracking-wider block">Confirmed</span>
-          <div class="text-2xl font-serif font-bold text-blue-400 mt-1">{{ countByStatus('CONFIRMED') }}</div>
+          <span class="text-[10px] font-mono text-blue-700 uppercase tracking-wider block">Confirmed</span>
+          <div class="text-2xl font-serif font-bold text-blue-700 mt-1">{{ countByStatus('CONFIRMED') }}</div>
         </div>
 
         <div (click)="selectFilter('ON_THE_WAY')" class="cursor-pointer p-4 rounded-2xl bg-aurora-card border transition-all"
@@ -74,10 +74,10 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
         </div>
 
         <div (click)="selectFilter('DELIVERED')" class="cursor-pointer p-4 rounded-2xl bg-aurora-card border transition-all"
-          [class.border-emerald-500]="activeFilter === 'DELIVERED'"
+          [class.border-emerald-300]="activeFilter === 'DELIVERED'"
           [class.border-aurora-border]="activeFilter !== 'DELIVERED'">
-          <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-wider block">Delivered</span>
-          <div class="text-2xl font-serif font-bold text-emerald-400 mt-1">{{ countByStatus('DELIVERED') }}</div>
+          <span class="text-[10px] font-mono text-emerald-700 uppercase tracking-wider block">Delivered</span>
+          <div class="text-2xl font-serif font-bold text-emerald-700 mt-1">{{ countByStatus('DELIVERED') }}</div>
         </div>
       </div>
 
@@ -91,19 +91,19 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             [class.bg-aurora-gold]="activeFilter === null"
             [class.text-white]="activeFilter === null"
             [class.text-aurora-sand]="activeFilter !== null"
-            [class.hover:text-white]="activeFilter !== null">
+            [class.hover:text-aurora-navy]="activeFilter !== null">
             All ({{ allOrders.length }})
           </button>
           
           <button 
             (click)="selectFilter('PENDING_CONFIRMATION')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
-            [class.bg-amber-500]="activeFilter === 'PENDING_CONFIRMATION'"
-            [class.text-aurora-darker]="activeFilter === 'PENDING_CONFIRMATION'"
-            [class.text-amber-400]="activeFilter !== 'PENDING_CONFIRMATION'"
-            [class.hover:text-amber-300]="activeFilter !== 'PENDING_CONFIRMATION'">
+            [class.bg-amber-600]="activeFilter === 'PENDING_CONFIRMATION'"
+            [class.text-white]="activeFilter === 'PENDING_CONFIRMATION'"
+            [class.text-amber-700]="activeFilter !== 'PENDING_CONFIRMATION'"
+            [class.hover:text-amber-800]="activeFilter !== 'PENDING_CONFIRMATION'">
             <span>Pending Review</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-950/80 text-amber-300 border border-amber-500/30">
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-50 text-amber-800 border border-amber-300">
               {{ countByStatus('PENDING_CONFIRMATION') }}
             </span>
           </button>
@@ -112,9 +112,9 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             (click)="selectFilter('CONFIRMED')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
             [class.bg-blue-500]="activeFilter === 'CONFIRMED'"
-            [class.text-aurora-darker]="activeFilter === 'CONFIRMED'"
+            [class.text-white]="activeFilter === 'CONFIRMED'"
             [class.text-aurora-sand]="activeFilter !== 'CONFIRMED'"
-            [class.hover:text-white]="activeFilter !== 'CONFIRMED'">
+            [class.hover:text-aurora-navy]="activeFilter !== 'CONFIRMED'">
             Confirmed ({{ countByStatus('CONFIRMED') }})
           </button>
 
@@ -122,9 +122,9 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             (click)="selectFilter('ON_THE_WAY')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
             [class.bg-purple-500]="activeFilter === 'ON_THE_WAY'"
-            [class.text-aurora-darker]="activeFilter === 'ON_THE_WAY'"
+            [class.text-white]="activeFilter === 'ON_THE_WAY'"
             [class.text-aurora-sand]="activeFilter !== 'ON_THE_WAY'"
-            [class.hover:text-white]="activeFilter !== 'ON_THE_WAY'">
+            [class.hover:text-aurora-navy]="activeFilter !== 'ON_THE_WAY'">
             On The Way ({{ countByStatus('ON_THE_WAY') }})
           </button>
 
@@ -132,9 +132,9 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             (click)="selectFilter('DELIVERED')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
             [class.bg-emerald-500]="activeFilter === 'DELIVERED'"
-            [class.text-aurora-darker]="activeFilter === 'DELIVERED'"
+            [class.text-white]="activeFilter === 'DELIVERED'"
             [class.text-aurora-sand]="activeFilter !== 'DELIVERED'"
-            [class.hover:text-white]="activeFilter !== 'DELIVERED'">
+            [class.hover:text-aurora-navy]="activeFilter !== 'DELIVERED'">
             Delivered ({{ countByStatus('DELIVERED') }})
           </button>
 
@@ -142,9 +142,9 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             (click)="selectFilter('REJECTED')"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
             [class.bg-rose-500]="activeFilter === 'REJECTED'"
-            [class.text-aurora-darker]="activeFilter === 'REJECTED'"
+            [class.text-white]="activeFilter === 'REJECTED'"
             [class.text-aurora-sand]="activeFilter !== 'REJECTED'"
-            [class.hover:text-white]="activeFilter !== 'REJECTED'">
+            [class.hover:text-aurora-navy]="activeFilter !== 'REJECTED'">
             Rejected ({{ countByStatus('REJECTED') }})
           </button>
         </div>
@@ -155,7 +155,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             type="text" 
             [(ngModel)]="searchQuery"
             placeholder="Search order #, tracking, email..." 
-            class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-white placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
+            class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-aurora-navy placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
           <span class="absolute right-3 top-2.5 text-aurora-sand/40 text-xs">🔍</span>
         </div>
       </div>
@@ -173,7 +173,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
           <div class="w-16 h-16 rounded-full bg-aurora-darker border border-aurora-border flex items-center justify-center mx-auto text-2xl text-aurora-sand/40">
             📦
           </div>
-          <h3 class="font-serif text-lg text-white font-medium">No Orders in this Queue</h3>
+          <h3 class="font-serif text-lg text-aurora-navy font-medium">No Orders in this Queue</h3>
           <p class="text-xs text-aurora-sand/60 max-w-sm mx-auto">
             There are currently no customer orders matching the selected filter.
           </p>
@@ -197,7 +197,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             <tbody class="divide-y divide-aurora-border/40">
               <tr *ngFor="let order of filteredOrders" class="hover:bg-aurora-cardHover/60 transition-colors">
                 <!-- Order Ref -->
-                <td class="px-5 py-4 font-mono font-medium text-white whitespace-nowrap">
+                <td class="px-5 py-4 font-mono font-medium text-aurora-navy whitespace-nowrap">
                   <span class="text-aurora-gold hover:underline cursor-pointer" (click)="openDetailModal(order)">
                     {{ order.orderNumber }}
                   </span>
@@ -212,14 +212,14 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
 
                 <!-- Customer & Destination -->
                 <td class="px-5 py-4">
-                  <div class="font-medium text-white">{{ order.customerName }}</div>
+                  <div class="font-medium text-aurora-navy">{{ order.customerName }}</div>
                   <div class="text-[11px] text-aurora-sand/60 truncate max-w-xs">{{ order.customerEmail }}</div>
                   <div class="text-[10px] text-aurora-sand/40">{{ order.shippingCity }}, {{ order.shippingCountry }}</div>
                 </td>
 
                 <!-- Payment -->
                 <td class="px-5 py-4 whitespace-nowrap">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-50 border border-emerald-300 text-emerald-700">
                     💳 {{ order.paymentMethod || 'STRIPE' }}
                   </span>
                   <div class="text-[10px] text-aurora-sand/40 mt-0.5">{{ order.paymentStatus }}</div>
@@ -227,19 +227,19 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
 
                 <!-- Status Badge -->
                 <td class="px-5 py-4 whitespace-nowrap">
-                  <span *ngIf="order.status === 'PENDING_CONFIRMATION'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-950/80 border border-amber-500/40 text-amber-400">
+                  <span *ngIf="order.status === 'PENDING_CONFIRMATION'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 border border-amber-300 text-amber-700">
                     ⏳ Pending Review
                   </span>
-                  <span *ngIf="order.status === 'CONFIRMED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-950/80 border border-blue-500/40 text-blue-400">
+                  <span *ngIf="order.status === 'CONFIRMED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-50 border border-blue-200 text-blue-700">
                     ✓ Confirmed
                   </span>
                   <span *ngIf="order.status === 'ON_THE_WAY'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-950/80 border border-purple-500/40 text-purple-300">
                     ✈️ On The Way
                   </span>
-                  <span *ngIf="order.status === 'DELIVERED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-950/80 border border-emerald-500/40 text-emerald-400">
+                  <span *ngIf="order.status === 'DELIVERED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-300 text-emerald-700">
                     🎉 Delivered
                   </span>
-                  <span *ngIf="order.status === 'REJECTED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-950/80 border border-rose-500/40 text-rose-400">
+                  <span *ngIf="order.status === 'REJECTED'" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">
                     ✕ Rejected
                   </span>
                 </td>
@@ -249,7 +249,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                   <div *ngIf="order.trackingNumber" class="flex items-center gap-1.5">
                     <span 
                       (click)="viewTracking(order)"
-                      class="cursor-pointer font-mono text-[11px] text-amber-400 hover:text-amber-300 underline bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30">
+                      class="cursor-pointer font-mono text-[11px] text-amber-700 hover:text-amber-800 underline bg-amber-50 px-2 py-0.5 rounded border border-amber-300">
                       {{ order.trackingNumber }}
                     </span>
                   </div>
@@ -259,7 +259,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                 </td>
 
                 <!-- Total -->
-                <td class="px-5 py-4 text-right font-mono font-bold text-white whitespace-nowrap">
+                <td class="px-5 py-4 text-right font-mono font-bold text-aurora-navy whitespace-nowrap">
                   {{ order.currency === 'USD' ? '$' : '€' }}{{ order.totalAmount.toFixed(2) }}
                 </td>
 
@@ -288,7 +288,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                       <button 
                         (click)="openShipModal(order)"
                         title="Ship via DHL / Poste Rapide"
-                        class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-[11px] transition-colors shadow flex items-center gap-1">
+                        class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-aurora-navy font-semibold text-[11px] transition-colors shadow flex items-center gap-1">
                         <span>✈️</span>
                         <span>Dispatch DHL</span>
                       </button>
@@ -308,7 +308,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                     <button 
                       (click)="openDetailModal(order)" 
                       title="View full order details"
-                      class="px-2.5 py-1 rounded-lg bg-aurora-darker hover:bg-aurora-border border border-aurora-border text-aurora-sand/80 hover:text-white text-[11px] transition-colors">
+                      class="px-2.5 py-1 rounded-lg bg-aurora-darker hover:bg-aurora-border border border-aurora-border text-aurora-sand/80 hover:text-aurora-navy text-[11px] transition-colors">
                       Details
                     </button>
                   </div>
@@ -320,29 +320,29 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       </div>
 
       <!-- ================= DETAILS MODAL ================= -->
-      <div *ngIf="selectedOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div *ngIf="selectedOrder" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-aurora-navy/45 backdrop-blur-sm animate-fadeIn">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
           
           <div class="flex items-start justify-between border-b border-aurora-border/60 pb-4">
             <div>
               <span class="text-[10px] font-mono uppercase tracking-widest text-aurora-gold">Order Specifications</span>
-              <h2 class="font-serif text-xl font-bold text-white mt-0.5">Order #{{ selectedOrder.orderNumber }}</h2>
+              <h2 class="font-serif text-xl font-bold text-aurora-navy mt-0.5">Order #{{ selectedOrder.orderNumber }}</h2>
             </div>
-            <button (click)="selectedOrder = null" class="text-aurora-sand/60 hover:text-white text-lg">✕</button>
+            <button (click)="selectedOrder = null" class="text-aurora-sand/60 hover:text-aurora-navy text-lg">✕</button>
           </div>
 
           <!-- Customer & Shipping Summary -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div class="p-4 rounded-xl bg-aurora-darker border border-aurora-border/60 space-y-1.5">
               <span class="text-[10px] font-mono text-aurora-sand/50 uppercase">Collector Information</span>
-              <p class="text-white font-semibold">{{ selectedOrder.customerName }}</p>
+              <p class="text-aurora-navy font-semibold">{{ selectedOrder.customerName }}</p>
               <p class="text-aurora-sand/70">{{ selectedOrder.customerEmail }}</p>
               <p *ngIf="selectedOrder.customerPhone" class="text-aurora-sand/70">{{ selectedOrder.customerPhone }}</p>
             </div>
 
             <div class="p-4 rounded-xl bg-aurora-darker border border-aurora-border/60 space-y-1.5">
               <span class="text-[10px] font-mono text-aurora-sand/50 uppercase">Delivery Destination</span>
-              <p class="text-white">{{ selectedOrder.shippingAddressLine1 }}</p>
+              <p class="text-aurora-navy">{{ selectedOrder.shippingAddressLine1 }}</p>
               <p *ngIf="selectedOrder.shippingAddressLine2" class="text-aurora-sand/70">{{ selectedOrder.shippingAddressLine2 }}</p>
               <p class="text-aurora-sand/70">{{ selectedOrder.shippingCity }}, {{ selectedOrder.shippingPostalCode }}</p>
               <p class="text-aurora-sand/70">{{ selectedOrder.shippingCountry }}</p>
@@ -350,17 +350,17 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
           </div>
 
           <!-- Tracking Pill in Modal if Shipped -->
-          <div *ngIf="selectedOrder.trackingNumber" class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs flex items-center justify-between">
+          <div *ngIf="selectedOrder.trackingNumber" class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono text-amber-400 uppercase block">DHL Express Tracking</span>
-              <span class="font-mono text-white text-sm font-bold">{{ selectedOrder.trackingNumber }}</span>
+              <span class="text-[10px] font-mono text-amber-700 uppercase block">DHL Express Tracking</span>
+              <span class="font-mono text-aurora-navy text-sm font-bold">{{ selectedOrder.trackingNumber }}</span>
               <span *ngIf="selectedOrder.shippedAt" class="text-aurora-sand/60 block text-[10px]">
                 Shipped on {{ selectedOrder.shippedAt | date:'medium' }}
               </span>
             </div>
             <button 
               (click)="viewTracking(selectedOrder)"
-              class="px-3 py-1.5 rounded-lg bg-amber-500 text-aurora-darker font-bold text-xs hover:bg-amber-400 transition-colors">
+              class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold text-xs hover:bg-amber-400 transition-colors">
               Inspect Live DHL Route
             </button>
           </div>
@@ -377,17 +377,17 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
               <span>Master Artisan Audit Record</span>
               <span>{{ selectedOrder.reviewedAt | date:'medium' }}</span>
             </div>
-            <p class="text-white font-medium">Reviewed by: {{ selectedOrder.reviewedBy }}</p>
+            <p class="text-aurora-navy font-medium">Reviewed by: {{ selectedOrder.reviewedBy }}</p>
             <p *ngIf="selectedOrder.reviewNote" class="text-aurora-sand/80 italic">"{{ selectedOrder.reviewNote }}"</p>
           </div>
 
           <!-- Items Ordered Table -->
           <div class="space-y-2">
-            <h4 class="font-serif text-xs font-semibold text-white uppercase tracking-wider">Reserved Consignment Masks</h4>
+            <h4 class="font-serif text-xs font-semibold text-aurora-navy uppercase tracking-wider">Reserved Consignment Masks</h4>
             <div class="border border-aurora-border/60 rounded-xl overflow-hidden divide-y divide-aurora-border/40">
               <div *ngFor="let item of selectedOrder.items" class="p-3 bg-aurora-darker flex justify-between items-center text-xs">
                 <div>
-                  <h5 class="font-serif font-semibold text-white">{{ item.productName }}</h5>
+                  <h5 class="font-serif font-semibold text-aurora-navy">{{ item.productName }}</h5>
                   <p class="text-[11px] text-aurora-sand/50">{{ item.productWoodType || 'Authentic Tunisian Wood' }} • Qty: {{ item.quantity }}</p>
                 </div>
                 <span class="font-mono font-bold text-aurora-gold">
@@ -401,13 +401,13 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
           <div class="space-y-1 text-xs border-t border-aurora-border/60 pt-3">
             <div class="flex justify-between text-aurora-sand/70">
               <span>Subtotal Amount</span>
-              <span class="text-white font-mono">{{ selectedOrder.currency === 'USD' ? '$' : '€' }}{{ selectedOrder.subtotalAmount.toFixed(2) }}</span>
+              <span class="text-aurora-navy font-mono">{{ selectedOrder.currency === 'USD' ? '$' : '€' }}{{ selectedOrder.subtotalAmount.toFixed(2) }}</span>
             </div>
             <div class="flex justify-between text-aurora-sand/70">
               <span>Insured DHL Express Shipping</span>
-              <span class="text-white font-mono">{{ selectedOrder.shippingAmount === 0 ? 'FREE' : (selectedOrder.currency === 'USD' ? '$' : '€') + selectedOrder.shippingAmount.toFixed(2) }}</span>
+              <span class="text-aurora-navy font-mono">{{ selectedOrder.shippingAmount === 0 ? 'FREE' : (selectedOrder.currency === 'USD' ? '$' : '€') + selectedOrder.shippingAmount.toFixed(2) }}</span>
             </div>
-            <div class="flex justify-between text-sm font-serif font-bold text-white pt-2 border-t border-aurora-border/40">
+            <div class="flex justify-between text-sm font-serif font-bold text-aurora-navy pt-2 border-t border-aurora-border/40">
               <span>Total Investment</span>
               <span class="text-aurora-gold font-mono">{{ selectedOrder.currency === 'USD' ? '$' : '€' }}{{ selectedOrder.totalAmount.toFixed(2) }}</span>
             </div>
@@ -417,7 +417,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
           <div class="flex items-center justify-between gap-3 pt-4 border-t border-aurora-border/60">
             <button 
               (click)="selectedOrder = null" 
-              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-white">
+              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-aurora-navy">
               Close
             </button>
 
@@ -437,7 +437,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
               <button 
                 *ngIf="selectedOrder.status === 'CONFIRMED'"
                 (click)="openShipModal(selectedOrder)"
-                class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider">
+                class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-aurora-navy font-bold text-xs uppercase tracking-wider">
                 Dispatch DHL
               </button>
             </div>
@@ -447,12 +447,12 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       </div>
 
       <!-- ================= CONFIRM MODAL ================= -->
-      <div *ngIf="orderToConfirm" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div *ngIf="orderToConfirm" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-aurora-navy/45 backdrop-blur-sm animate-fadeIn">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl w-full max-w-md p-6 space-y-5 shadow-2xl">
-          <div class="flex items-center gap-3 text-emerald-400">
-            <div class="w-10 h-10 rounded-full bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-lg">✓</div>
+          <div class="flex items-center gap-3 text-emerald-700">
+            <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center text-lg">✓</div>
             <div>
-              <h3 class="font-serif text-base font-bold text-white">Confirm Order #{{ orderToConfirm.orderNumber }}</h3>
+              <h3 class="font-serif text-base font-bold text-aurora-navy">Confirm Order #{{ orderToConfirm.orderNumber }}</h3>
               <p class="text-[11px] text-aurora-sand/60">Approve fulfillment &amp; prepare packaging</p>
             </div>
           </div>
@@ -467,14 +467,14 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
               [(ngModel)]="actionNote" 
               rows="3" 
               placeholder="e.g. Inspected grain &amp; applied olive oil balm. Ready for courier." 
-              class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"></textarea>
+              class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-aurora-navy focus:outline-none focus:border-emerald-300"></textarea>
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-2">
             <button 
               [disabled]="actionLoading"
               (click)="orderToConfirm = null" 
-              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-white">
+              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-aurora-navy">
               Cancel
             </button>
             <button 
@@ -490,12 +490,12 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       </div>
 
       <!-- ================= SHIP VIA DHL MODAL ================= -->
-      <div *ngIf="orderToShip" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div *ngIf="orderToShip" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-aurora-navy/45 backdrop-blur-sm animate-fadeIn">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl w-full max-w-md p-6 space-y-5 shadow-2xl">
           <div class="flex items-center gap-3 text-purple-400">
             <div class="w-10 h-10 rounded-full bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-lg">✈️</div>
             <div>
-              <h3 class="font-serif text-base font-bold text-white">Dispatch Order #{{ orderToShip.orderNumber }}</h3>
+              <h3 class="font-serif text-base font-bold text-aurora-navy">Dispatch Order #{{ orderToShip.orderNumber }}</h3>
               <p class="text-[11px] text-aurora-sand/60">Input DHL / Poste Rapide tracking dossier</p>
             </div>
           </div>
@@ -513,7 +513,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                 type="text" 
                 [(ngModel)]="shipTrackingNumber" 
                 placeholder="e.g. DHL-TN-84920392 or 10-digit DHL code" 
-                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-purple-500" />
+                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy font-mono focus:outline-none focus:border-purple-500" />
             </div>
 
             <div>
@@ -524,7 +524,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
                 type="text" 
                 [(ngModel)]="shipCarrier" 
                 placeholder="DHL Express International (Tunisia)" 
-                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-purple-500" />
+                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-aurora-navy focus:outline-none focus:border-purple-500" />
             </div>
           </div>
 
@@ -532,13 +532,13 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             <button 
               [disabled]="actionLoading"
               (click)="orderToShip = null" 
-              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-white">
+              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-aurora-navy">
               Cancel
             </button>
             <button 
               [disabled]="actionLoading || !shipTrackingNumber.trim()"
               (click)="executeShip()" 
-              class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 disabled:opacity-50">
+              class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-aurora-navy font-bold text-xs uppercase tracking-wider flex items-center gap-2 disabled:opacity-50">
               <span *ngIf="!actionLoading">Dispatch &amp; Notify</span>
               <span *ngIf="actionLoading">Dispatching...</span>
               <div *ngIf="actionLoading" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -548,12 +548,12 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       </div>
 
       <!-- ================= REJECT MODAL ================= -->
-      <div *ngIf="orderToReject" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div *ngIf="orderToReject" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-aurora-navy/45 backdrop-blur-sm animate-fadeIn">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl w-full max-w-md p-6 space-y-5 shadow-2xl">
-          <div class="flex items-center gap-3 text-rose-400">
-            <div class="w-10 h-10 rounded-full bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-lg">✕</div>
+          <div class="flex items-center gap-3 text-rose-700">
+            <div class="w-10 h-10 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-lg">✕</div>
             <div>
-              <h3 class="font-serif text-base font-bold text-white">Reject Order #{{ orderToReject.orderNumber }}</h3>
+              <h3 class="font-serif text-base font-bold text-aurora-navy">Reject Order #{{ orderToReject.orderNumber }}</h3>
               <p class="text-[11px] text-aurora-sand/60">Restore stock &amp; notify collector</p>
             </div>
           </div>
@@ -568,14 +568,14 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
               [(ngModel)]="actionNote" 
               rows="3" 
               placeholder="e.g. Masterpiece piece reserved by private gallery or unable to verify shipping address." 
-              class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500"></textarea>
+              class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-3 py-2 text-xs text-aurora-navy focus:outline-none focus:border-rose-200"></textarea>
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-2">
             <button 
               [disabled]="actionLoading"
               (click)="orderToReject = null" 
-              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-white">
+              class="px-4 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-aurora-navy">
               Cancel
             </button>
             <button 
@@ -591,31 +591,31 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
       </div>
 
       <!-- ================= LIVE DHL TRACKING INSPECTION MODAL ================= -->
-      <div *ngIf="inspectingTracking" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div *ngIf="inspectingTracking" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-aurora-navy/45 backdrop-blur-sm animate-fadeIn">
         <div class="bg-aurora-card border border-aurora-border rounded-2xl w-full max-w-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
           
           <div class="flex items-start justify-between border-b border-aurora-border/60 pb-4">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-lg font-bold">
+              <div class="w-10 h-10 rounded-xl bg-amber-600/20 border border-amber-300 text-amber-700 flex items-center justify-center text-lg font-bold">
                 DHL
               </div>
               <div>
                 <span class="text-[10px] font-mono uppercase tracking-widest text-aurora-gold">Live Courier Milestones</span>
-                <h3 class="font-serif text-lg font-bold text-white">Tracking #{{ inspectingTracking.trackingNumber }}</h3>
+                <h3 class="font-serif text-lg font-bold text-aurora-navy">Tracking #{{ inspectingTracking.trackingNumber }}</h3>
               </div>
             </div>
-            <button (click)="inspectingTracking = null" class="text-aurora-sand/60 hover:text-white text-lg">✕</button>
+            <button (click)="inspectingTracking = null" class="text-aurora-sand/60 hover:text-aurora-navy text-lg">✕</button>
           </div>
 
           <!-- Origin & Destination Banner -->
           <div class="grid grid-cols-2 gap-4 text-xs bg-aurora-darker p-4 rounded-xl border border-aurora-border/60">
             <div>
               <span class="text-[10px] font-mono text-aurora-sand/50 uppercase block">Origin Atelier</span>
-              <p class="text-white font-medium">{{ inspectingTracking.origin }}</p>
+              <p class="text-aurora-navy font-medium">{{ inspectingTracking.origin }}</p>
             </div>
             <div>
               <span class="text-[10px] font-mono text-aurora-sand/50 uppercase block">Destination</span>
-              <p class="text-white font-medium">{{ inspectingTracking.destination }}</p>
+              <p class="text-aurora-navy font-medium">{{ inspectingTracking.destination }}</p>
             </div>
           </div>
 
@@ -631,7 +631,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
               </div>
               <div class="pb-4 flex-1">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-white">{{ cp.title || cp.status || cp.statusCode }}</span>
+                  <span class="font-bold text-aurora-navy">{{ cp.title || cp.status || cp.statusCode }}</span>
                   <span class="text-[10px] font-mono text-aurora-sand/50">{{ cp.timestamp | date:'medium' }}</span>
                 </div>
                 <div class="text-[11px] text-aurora-gold font-mono">📍 {{ cp.location }}</div>
@@ -643,7 +643,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
           <div class="pt-4 border-t border-aurora-border/60 flex justify-end">
             <button 
               (click)="inspectingTracking = null" 
-              class="px-5 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-white">
+              class="px-5 py-2 rounded-xl bg-aurora-darker border border-aurora-border text-aurora-sand text-xs font-semibold hover:text-aurora-navy">
               Done
             </button>
           </div>

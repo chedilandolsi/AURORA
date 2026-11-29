@@ -25,7 +25,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             <a routerLink="/cart" class="hover:text-aurora-gold">Cart</a> / 
             <span class="text-aurora-gold">Secure Checkout</span>
           </div>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">Express International Checkout</h1>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-navy tracking-tight">Express International Checkout</h1>
           <p class="text-xs sm:text-sm text-aurora-sand/70 mt-1">
             Insured DHL courier dispatch from Tunisia directly to your address in Europe or the USA.
           </p>
@@ -33,7 +33,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
         <!-- Empty Cart Safeguard -->
         <div *ngIf="cartService.items().length === 0" class="text-center py-20 bg-aurora-card rounded-2xl border border-aurora-border p-8">
-          <h3 class="font-serif text-xl text-white font-semibold">Your Atelier Cart is Empty</h3>
+          <h3 class="font-serif text-xl text-aurora-navy font-semibold">Your Atelier Cart is Empty</h3>
           <p class="text-xs text-aurora-sand/60 mt-2 mb-6">Select a handcrafted mask from our catalog to proceed with checkout.</p>
           <a routerLink="/catalog" class="px-6 py-3 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider">
             Explore Catalog
@@ -51,7 +51,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div class="bg-aurora-card border border-aurora-border rounded-2xl p-6 space-y-4">
                 <div class="flex items-center gap-2 pb-3 border-b border-aurora-border/60">
                   <div class="w-6 h-6 rounded-full bg-aurora-darker text-aurora-gold flex items-center justify-center text-xs font-bold">1</div>
-                  <h3 class="font-serif text-base font-semibold text-white">Collector Contact Details</h3>
+                  <h3 class="font-serif text-base font-semibold text-aurora-navy">Collector Contact Details</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -61,8 +61,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                       type="text" 
                       formControlName="customerName" 
                       placeholder="e.g. Julian Vance" 
-                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
-                    <span *ngIf="isInvalid('customerName')" class="text-[11px] text-rose-400 mt-1 block">Full name is required</span>
+                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
+                    <span *ngIf="isInvalid('customerName')" class="text-[11px] text-rose-700 mt-1 block">Full name is required</span>
                   </div>
 
                   <div>
@@ -71,8 +71,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                       type="email" 
                       formControlName="customerEmail" 
                       placeholder="julian.vance@design.com" 
-                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
-                    <span *ngIf="isInvalid('customerEmail')" class="text-[11px] text-rose-400 mt-1 block">Valid email is required</span>
+                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
+                    <span *ngIf="isInvalid('customerEmail')" class="text-[11px] text-rose-700 mt-1 block">Valid email is required</span>
                   </div>
                 </div>
 
@@ -82,7 +82,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                     type="tel" 
                     formControlName="customerPhone" 
                     placeholder="+1 (212) 555-0199 or +33 6 12 34 56 78" 
-                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
                 </div>
               </div>
 
@@ -90,14 +90,14 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div class="bg-aurora-card border border-aurora-border rounded-2xl p-6 space-y-4">
                 <div class="flex items-center gap-2 pb-3 border-b border-aurora-border/60">
                   <div class="w-6 h-6 rounded-full bg-aurora-darker text-aurora-gold flex items-center justify-center text-xs font-bold">2</div>
-                  <h3 class="font-serif text-base font-semibold text-white">Delivery Destination (Europe &amp; USA)</h3>
+                  <h3 class="font-serif text-base font-semibold text-aurora-navy">Delivery Destination (Europe &amp; USA)</h3>
                 </div>
 
                 <div>
                   <label class="block text-xs text-aurora-sand/70 mb-1">Country *</label>
                   <select 
                     formControlName="shippingCountry" 
-                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold">
+                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold">
                     <option value="United States">United States</option>
                     <option value="France">France</option>
                     <option value="Germany">Germany</option>
@@ -117,8 +117,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                     type="text" 
                     formControlName="shippingAddressLine1" 
                     placeholder="e.g. 742 Evergreen Terrace, Apt 4B" 
-                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
-                  <span *ngIf="isInvalid('shippingAddressLine1')" class="text-[11px] text-rose-400 mt-1 block">Street address is required</span>
+                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
+                  <span *ngIf="isInvalid('shippingAddressLine1')" class="text-[11px] text-rose-700 mt-1 block">Street address is required</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -128,8 +128,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                       type="text" 
                       formControlName="shippingCity" 
                       placeholder="New York / Paris" 
-                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
-                    <span *ngIf="isInvalid('shippingCity')" class="text-[11px] text-rose-400 mt-1 block">City required</span>
+                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
+                    <span *ngIf="isInvalid('shippingCity')" class="text-[11px] text-rose-700 mt-1 block">City required</span>
                   </div>
 
                   <div>
@@ -138,7 +138,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                       type="text" 
                       formControlName="shippingState" 
                       placeholder="NY / Île-de-France" 
-                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
+                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
                   </div>
 
                   <div>
@@ -147,8 +147,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                       type="text" 
                       formControlName="shippingPostalCode" 
                       placeholder="10001 or 75001" 
-                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-aurora-gold" />
-                    <span *ngIf="isInvalid('shippingPostalCode')" class="text-[11px] text-rose-400 mt-1 block">Postal code required</span>
+                      class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold" />
+                    <span *ngIf="isInvalid('shippingPostalCode')" class="text-[11px] text-rose-700 mt-1 block">Postal code required</span>
                   </div>
                 </div>
 
@@ -158,7 +158,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                     formControlName="notes" 
                     rows="2" 
                     placeholder="Leave with concierge, gate security code, fragile art handling..." 
-                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-aurora-gold"></textarea>
+                    class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2 text-xs text-aurora-navy focus:outline-none focus:border-aurora-gold"></textarea>
                 </div>
               </div>
 
@@ -166,19 +166,19 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div class="bg-aurora-card border border-aurora-border rounded-2xl p-6 space-y-4">
                 <div class="flex items-center gap-2 pb-3 border-b border-aurora-border/60">
                   <div class="w-6 h-6 rounded-full bg-aurora-darker text-aurora-gold flex items-center justify-center text-xs font-bold">3</div>
-                  <h3 class="font-serif text-base font-semibold text-white">Payment &amp; Atelier Guarantee</h3>
+                  <h3 class="font-serif text-base font-semibold text-aurora-navy">Payment &amp; Atelier Guarantee</h3>
                 </div>
 
                 <div class="p-4 rounded-xl border border-aurora-gold/40 bg-aurora-gold/5 text-left relative">
                   <div class="flex items-center justify-between mb-2">
                     <div class="flex items-center gap-2">
-                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span class="font-serif text-xs font-bold text-white">Stripe Express Encrypted Checkout</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                      <span class="font-serif text-xs font-bold text-aurora-navy">Stripe Express Encrypted Checkout</span>
                     </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/30">PCI-DSS Certified</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300">PCI-DSS Certified</span>
                   </div>
                   <p class="text-[11px] text-aurora-sand/70 leading-relaxed">
-                    Credit / Debit Cards, Apple Pay, Google Pay. Funds are held in escrow under order status <span class="text-amber-400 font-mono">PENDING_CONFIRMATION</span> until our atelier inspects the piece and issues your DHL Express tracking dossier.
+                    Credit / Debit Cards, Apple Pay, Google Pay. Funds are held in escrow under order status <span class="text-amber-700 font-mono">PENDING_CONFIRMATION</span> until our atelier inspects the piece and issues your DHL Express tracking dossier.
                   </p>
                 </div>
 
@@ -190,7 +190,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               </div>
 
               <!-- Error Message if API fails -->
-              <div *ngIf="errorMessage" class="p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs">
+              <div *ngIf="errorMessage" class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
                 {{ errorMessage }}
               </div>
 
@@ -198,7 +198,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <button 
                 type="submit" 
                 [disabled]="submitting"
-                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-crimson/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
+                class="w-full py-4 px-6 rounded-xl bg-aurora-navy hover:bg-aurora-navyHover text-white font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-crimson/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
                 <ng-container *ngIf="!submitting">
                   <span>Pay {{ cartService.formattedTotal() }} via Stripe</span>
                 </ng-container>
@@ -215,7 +215,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             <div class="bg-aurora-card border border-aurora-border rounded-2xl p-6 sticky top-28 space-y-6">
               
               <div class="flex items-center justify-between pb-4 border-b border-aurora-border/60">
-                <h3 class="font-serif text-lg font-bold text-white">Order Summary</h3>
+                <h3 class="font-serif text-lg font-bold text-aurora-navy">Order Summary</h3>
                 <span class="text-xs text-aurora-gold font-mono">{{ cartService.itemCount() }} pieces</span>
               </div>
 
@@ -228,7 +228,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                     (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80'"
                     class="w-16 h-20 object-cover rounded-lg border border-aurora-border flex-shrink-0" />
                   <div class="flex-1 min-w-0">
-                    <h4 class="font-serif text-xs font-semibold text-white truncate">{{ item.product.name }}</h4>
+                    <h4 class="font-serif text-xs font-semibold text-aurora-navy truncate">{{ item.product.name }}</h4>
                     <p class="text-[11px] text-aurora-sand/50 truncate">{{ item.product.woodType }}</p>
                     <div class="flex justify-between items-center mt-2 text-xs">
                       <span class="text-aurora-sand/60">Qty: {{ item.quantity }}</span>
@@ -244,15 +244,15 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div class="space-y-2 pt-4 border-t border-aurora-border/60 text-xs">
                 <div class="flex justify-between text-aurora-sand/70">
                   <span>Subtotal</span>
-                  <span class="text-white font-medium">{{ cartService.formattedSubtotal() }}</span>
+                  <span class="text-aurora-navy font-medium">{{ cartService.formattedSubtotal() }}</span>
                 </div>
                 <div class="flex justify-between text-aurora-sand/70">
                   <span>DHL Express Courier</span>
-                  <span class="font-medium" [class.text-emerald-400]="cartService.formattedShipping() === 'FREE'" [class.text-white]="cartService.formattedShipping() !== 'FREE'">
+                  <span class="font-medium" [class.text-emerald-700]="cartService.formattedShipping() === 'FREE'" [class.text-white]="cartService.formattedShipping() !== 'FREE'">
                     {{ cartService.formattedShipping() }}
                   </span>
                 </div>
-                <div class="flex justify-between text-base font-serif font-bold text-white pt-2 border-t border-aurora-border/40">
+                <div class="flex justify-between text-base font-serif font-bold text-aurora-navy pt-2 border-t border-aurora-border/40">
                   <span>Total Due</span>
                   <span class="text-aurora-gold">{{ cartService.formattedTotal() }}</span>
                 </div>

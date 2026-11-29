@@ -21,7 +21,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <div class="text-xs text-aurora-sand/60 mb-2">
             <a routerLink="/" class="hover:text-aurora-gold">Atelier</a> / <span class="text-aurora-gold">Catalog</span>
           </div>
-          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">Artisanal Mask Gallery</h1>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-aurora-navy tracking-tight">Artisanal Mask Gallery</h1>
           <p class="text-xs sm:text-sm text-aurora-sand/70 mt-1 max-w-2xl">
             Each mask is individually carved from ancient Tunisian olive wood and native timbers. Explore by sculptural lineage or aesthetic dimension.
           </p>
@@ -67,7 +67,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 [(ngModel)]="searchQuery" 
                 (keyup.enter)="applyFilters()" 
                 placeholder="Search by mask name, olive wood, Saharan cedar..." 
-                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-white placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
+                class="w-full bg-aurora-darker border border-aurora-border rounded-xl px-4 py-2.5 text-xs text-aurora-navy placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold" />
               <button 
                 (click)="applyFilters()" 
                 class="absolute right-3 top-2.5 text-aurora-sand/60 hover:text-aurora-gold">
@@ -100,7 +100,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         </div>
 
         <div *ngIf="!loading && products.length === 0" class="py-24 text-center bg-aurora-card rounded-2xl border border-aurora-border p-8">
-          <p class="font-serif text-lg text-white">No masks found matching criteria</p>
+          <p class="font-serif text-lg text-aurora-navy">No masks found matching criteria</p>
           <p class="text-xs text-aurora-sand/60 mt-1">Try clearing filters or searching for alternative wood types.</p>
           <button (click)="resetFilters()" class="mt-4 px-4 py-2 bg-aurora-gold text-white font-semibold text-xs rounded-lg">
             Reset Filters
@@ -131,7 +131,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 </span>
 
                 <!-- Low Stock Indicator -->
-                <span *ngIf="product.stockQuantity > 0 && product.stockQuantity <= 5" class="absolute bottom-4 left-4 px-2.5 py-1 rounded-md text-[10px] font-medium bg-amber-950/80 text-amber-300 border border-amber-600/40 backdrop-blur-sm">
+                <span *ngIf="product.stockQuantity > 0 && product.stockQuantity <= 5" class="absolute bottom-4 left-4 px-2.5 py-1 rounded-md text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200 backdrop-blur-sm">
                   Only {{ product.stockQuantity }} pieces in atelier
                 </span>
               </div>
@@ -141,7 +141,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 <div class="text-xs text-aurora-gold font-medium mb-1">{{ product.woodType }}</div>
                 <h3 
                   [routerLink]="['/product', product.slug]" 
-                  class="font-serif text-lg font-bold text-white group-hover:text-aurora-gold transition-colors cursor-pointer mb-2 truncate">
+                  class="font-serif text-lg font-bold text-aurora-navy group-hover:text-aurora-gold transition-colors cursor-pointer mb-2 truncate">
                   {{ product.name }}
                 </h3>
                 <p class="text-xs text-aurora-sand/70 line-clamp-2 leading-relaxed mb-4">
@@ -160,7 +160,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <div>
                 <div class="text-[11px] text-aurora-sand/50">Atelier Price</div>
                 <div class="flex items-baseline gap-2">
-                  <span class="text-xl font-serif font-bold text-white">
+                  <span class="text-xl font-serif font-bold text-aurora-navy">
                     {{ currencyService.formatPrice(product.discountedPriceEur, product.discountedPriceUsd) }}
                   </span>
                   <span *ngIf="product.discountPercentage > 0" class="text-xs text-aurora-sand/40 line-through">
