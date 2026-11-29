@@ -52,7 +52,7 @@ logging:
 
 stripe:
   api-key: ${STRIPE_SECRET_KEY:${STRIPE_API_KEY}}
-  publishable-key: ${STRIPE_PUBLISHABLE_KEY:pk_live_51URVOHPpyNLcFUhiQzUYHWqflSp4COOueDYxYWORVPPxdvwRBRj1KD74H1I3x0ynNgWN8gDLeDR4MzfXPH0OHunT00c2nMlAs9}
+  publishable-key: ${STRIPE_PUBLISHABLE_KEY:pk_live_51Svihe2NdpBINd1kyG1mABDXmlW9Rwd3Uj1eBaPPZfb6RJQV4RsGjlvKeN7vOAhapoBAJwKW9kBAASXcgKCDPQ5J00SJuieTSl}
   webhook-secret: ${STRIPE_WEBHOOK_SECRET}
   success-url: ${STRIPE_SUCCESS_URL:https://aurora-creation-atelier.vercel.app/checkout/success?session_id={CHECKOUT_SESSION_ID}}
   cancel-url: ${STRIPE_CANCEL_URL:https://aurora-creation-atelier.vercel.app/cart}
