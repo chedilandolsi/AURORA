@@ -35,6 +35,8 @@ export interface ProductSummary {
   isCategoryCover?: boolean;
   isActive?: boolean;
   primaryImageUrl: string;
+  secondaryImageUrl?: string | null;
+  createdAt?: string;
   categoryId: number;
   categoryName: string;
   categorySlug: string;

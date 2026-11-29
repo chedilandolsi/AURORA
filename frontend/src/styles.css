@@ -51,3 +51,46 @@
 .crimson-glow {
   box-shadow: 0 12px 30px -10px rgba(18, 25, 67, 0.12);
 }
+
+/* Calm ambient gallery surface with gentle moving waves for "Newest Additions" */
+@keyframes auroraWaveDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes auroraWaveDriftReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.newest-ambient-surface {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #edf1f8 0%, #f4f6fb 55%, #eef2f9 100%);
+  border-top: 1px solid #dce2ee;
+  border-bottom: 1px solid #dce2ee;
+}
+
+.newest-wave-track {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.newest-wave-slow {
+  animation: auroraWaveDrift 24s linear infinite;
+}
+
+.newest-wave-reverse {
+  animation: auroraWaveDriftReverse 32s linear infinite;
+}

@@ -117,4 +117,16 @@ public class Product {
                 .map(ProductImage::getImageUrl)
                 .orElse(images.get(0).getImageUrl());
     }
+
+    public String getSecondaryImageUrl() {
+        if (images == null || images.size() < 2) {
+            return null;
+        }
+        String primary = getPrimaryImageUrl();
+        return images.stream()
+                .map(ProductImage::getImageUrl)
+                .filter(url -> url != null && !url.isBlank() && !url.equals(primary))
+                .findFirst()
+                .orElse(null);
+    }
 }

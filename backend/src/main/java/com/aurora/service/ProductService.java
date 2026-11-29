@@ -85,6 +85,16 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
+    public List<ProductSummaryDTO> getNewestProducts(int limit) {
+        int safeLimit = Math.max(1, Math.min(limit, 12));
+        return productRepository
+                .findByIsActiveTrueAndStockQuantityGreaterThanOrderByCreatedAtDesc(0, PageRequest.of(0, safeLimit))
+                .stream()
+                .map(this::mapToSummaryDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
     public List<ProductSummaryDTO> getOnSaleProducts() {
         return productRepository.findByDiscountPercentageGreaterThanAndIsActiveTrueOrderByDiscountPercentageDesc(0).stream()
                 .map(this::mapToSummaryDTO)
@@ -122,6 +132,8 @@ public class ProductService {
                 .isFeatured(product.getIsFeatured())
                 .isCategoryCover(Boolean.TRUE.equals(product.getIsCategoryCover()))
                 .primaryImageUrl(product.getPrimaryImageUrl())
+                .secondaryImageUrl(product.getSecondaryImageUrl())
+                .createdAt(product.getCreatedAt())
                 .categoryId(product.getCategory() != null ? product.getCategory().getId() : null)
                 .categoryName(product.getCategory() != null ? product.getCategory().getName() : null)
                 .categorySlug(product.getCategory() != null ? product.getCategory().getSlug() : null)

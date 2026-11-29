@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 @Data
@@ -28,6 +29,8 @@ public class ProductSummaryDTO {
     private Boolean isFeatured;
     private Boolean isCategoryCover;
     private String primaryImageUrl;
+    private String secondaryImageUrl;
+    private Instant createdAt;
     private Long categoryId;
     private String categoryName;
     private String categorySlug;

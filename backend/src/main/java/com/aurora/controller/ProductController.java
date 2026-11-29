@@ -41,6 +41,14 @@ public class ProductController {
         return ResponseEntity.ok(ApiResponse.ok(products));
     }
 
+    @GetMapping("/newest")
+    @Operation(summary = "List the most recently added active in-stock artisanal masks for homepage showcase")
+    public ResponseEntity<ApiResponse<List<ProductSummaryDTO>>> getNewestProducts(
+            @RequestParam(defaultValue = "6") int limit) {
+        List<ProductSummaryDTO> newest = productService.getNewestProducts(limit);
+        return ResponseEntity.ok(ApiResponse.ok(newest));
+    }
+
     @GetMapping("/featured")
     @Operation(summary = "List highlighted artisan masterworks for homepage hero/gallery")
     public ResponseEntity<ApiResponse<List<ProductSummaryDTO>>> getFeaturedProducts() {

@@ -20,8 +20,146 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
       </div>
     </div>
 
+    <!-- TOP-OF-FOLD: Calm Highlighted "Newest Additions" Showcase with Moving Silk Waves -->
+    <section
+      *ngIf="newestLoading || newestProducts.length > 0"
+      class="newest-ambient-surface py-8 sm:py-10">
+
+      <!-- Calm Layered Moving Waves Background -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <!-- Back Wave (Slowest, Whisper Navy Tint) -->
+        <div class="newest-wave-track newest-wave-reverse bottom-0 h-40 sm:h-48 opacity-75">
+          <svg class="w-full h-full" viewBox="0 0 1440 200" preserveAspectRatio="none">
+            <path fill="rgba(18, 25, 67, 0.055)" d="M0,96 C180,150 360,40 540,96 C720,150 900,40 1080,96 C1260,150 1350,70 1440,96 L1440,200 L0,200 Z"/>
+          </svg>
+        </div>
+        <!-- Mid Wave (Gentle Muted Crimson-Mist Ribbon) -->
+        <div class="newest-wave-track newest-wave-slow bottom-0 h-32 sm:h-40 opacity-85">
+          <svg class="w-full h-full" viewBox="0 0 1440 180" preserveAspectRatio="none">
+            <path fill="rgba(166, 43, 62, 0.045)" d="M0,110 C240,55 480,155 720,105 C960,55 1200,155 1440,110 L1440,180 L0,180 Z"/>
+          </svg>
+        </div>
+        <!-- Top Subtle Horizon Wave -->
+        <div class="newest-wave-track newest-wave-slow top-0 h-24 opacity-60">
+          <svg class="w-full h-full" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path fill="rgba(18, 25, 67, 0.035)" d="M0,0 L1440,0 L1440,48 C1200,90 960,15 720,52 C480,88 240,18 0,48 Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Compact Calm Header Row -->
+        <div class="flex items-end justify-between gap-4 mb-5">
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-2 mb-1">
+              <span class="w-4 h-px bg-aurora-crimson/70"></span>
+              <span class="text-[10px] uppercase tracking-[0.24em] text-aurora-crimson font-semibold">Just Unveiled • Latest Sculptures</span>
+            </div>
+            <h1 class="font-serif text-xl sm:text-2xl lg:text-[1.7rem] font-bold text-aurora-navy tracking-tight leading-tight">
+              Newest Additions
+            </h1>
+          </div>
+
+          <a
+            routerLink="/catalog"
+            [queryParams]="{sortBy: 'createdAt', sortDirection: 'desc'}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/85 hover:bg-aurora-navy border border-aurora-border hover:border-aurora-navy text-[11px] font-semibold text-aurora-navy hover:text-white uppercase tracking-wider shadow-sm transition-colors shrink-0">
+            <span>View All</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Compact Uniform Skeleton Grid -->
+        <div *ngIf="newestLoading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div
+            *ngFor="let i of [1, 2, 3, 4]"
+            class="rounded-xl bg-white border border-aurora-border overflow-hidden shadow-sm">
+            <div class="aspect-square w-full bg-aurora-darker animate-pulse"></div>
+            <div class="p-3.5 space-y-2">
+              <div class="h-2.5 w-20 rounded bg-aurora-darker animate-pulse"></div>
+              <div class="h-4 w-4/5 rounded bg-aurora-darker animate-pulse"></div>
+              <div class="pt-2.5 flex items-center justify-between border-t border-aurora-border/60">
+                <div class="h-4 w-14 rounded bg-aurora-darker animate-pulse"></div>
+                <div class="h-6 w-20 rounded-md bg-aurora-darker animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Balanced 4-Column Gallery Grid with Refined Card Hover Animations -->
+        <div
+          *ngIf="!newestLoading && newestProducts.length > 0"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <article
+            *ngFor="let product of newestProducts.slice(0, 4); let idx = index"
+            class="group rounded-xl overflow-hidden bg-white border border-aurora-border hover:border-aurora-navy/40 shadow-sm hover:shadow-xl hover:shadow-aurora-navy/10 transition-all duration-300 ease-out hover:-translate-y-1.5 flex flex-col">
+
+            <!-- Fixed 1:1 Image Frame with Smooth Contained Hover Zoom -->
+            <div
+              [routerLink]="['/product', product.slug]"
+              class="relative aspect-square w-full overflow-hidden bg-aurora-darker cursor-pointer flex-shrink-0">
+              <img
+                [src]="product.primaryImageUrl | imageUrl"
+                [alt]="product.name"
+                (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80'"
+                class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105" />
+
+              <!-- Crisp Minimal Badges -->
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-[0.14em] bg-white/95 text-aurora-crimson border border-aurora-crimson/20 shadow-sm">
+                {{ idx === 0 ? 'Just Unveiled' : 'New' }}
+              </span>
+
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider bg-white/95 border border-aurora-border text-aurora-navy shadow-sm">
+                {{ product.categoryName }}
+              </span>
+
+              <span *ngIf="product.discountPercentage > 0" class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-aurora-crimson text-white shadow-sm">
+                -{{ product.discountPercentage }}%
+              </span>
+            </div>
+
+            <!-- Strictly Uniform Fixed-Baseline Card Body -->
+            <div class="p-3.5 flex-1 flex flex-col bg-white">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-aurora-crimson truncate h-4 leading-4">
+                {{ product.woodType }}
+              </p>
+
+              <h3
+                [routerLink]="['/product', product.slug]"
+                class="font-serif text-sm sm:text-[15px] font-bold text-aurora-navy group-hover:text-aurora-crimson transition-colors cursor-pointer truncate h-5 leading-5 mt-1">
+                {{ product.name }}
+              </h3>
+
+              <!-- Baseline-Aligned Price & CTA Footer -->
+              <div class="mt-auto pt-2.5 border-t border-aurora-border/70 flex items-center justify-between gap-2">
+                <div class="flex items-baseline gap-1.5 min-w-0">
+                  <span class="font-serif text-sm sm:text-base font-bold text-aurora-navy whitespace-nowrap">
+                    {{ currencyService.formatPrice(product.discountedPriceEur, product.discountedPriceUsd) }}
+                  </span>
+                  <span *ngIf="product.discountPercentage > 0" class="text-[10px] text-aurora-muted line-through whitespace-nowrap">
+                    {{ currencyService.formatPrice(product.priceEur, product.priceUsd) }}
+                  </span>
+                </div>
+
+                <a
+                  [routerLink]="['/product', product.slug]"
+                  class="px-2.5 py-1 rounded-lg bg-aurora-dark group-hover:bg-aurora-navy text-aurora-navy group-hover:text-white border border-aurora-border group-hover:border-aurora-navy text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1 transition-all duration-300 shrink-0">
+                  <span>Inspect</span>
+                  <span class="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- Calm Clear-Gallery Hero Section -->
-    <section class="relative min-h-[78vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#f1f4fa] via-[#f8f9fc] to-[#ffffff] border-b border-aurora-border">
+    <section class="relative min-h-[68vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#f1f4fa] via-[#f8f9fc] to-[#ffffff] border-b border-aurora-border">
       <!-- Whisper-Soft Artisanal Watermark Texture -->
       <div class="absolute inset-0 z-0 pointer-events-none">
         <img 
@@ -41,12 +179,12 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         </div>
 
         <!-- Grand Title -->
-        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-aurora-navy tracking-tight leading-[1.12] mb-6">
+        <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-aurora-navy tracking-tight leading-[1.12] mb-6">
           Sculpted by Centuries.<br />
           <span class="text-aurora-crimson">
             Carved with Soul.
           </span>
-        </h1>
+        </h2>
 
         <!-- Subtitle -->
         <p class="max-w-2xl mx-auto text-base sm:text-lg text-aurora-sand font-sans font-normal leading-relaxed mb-10">
@@ -506,6 +644,8 @@ export class LandingComponent implements OnInit {
   readonly cartService = inject(CartService);
   readonly currencyService = inject(CurrencyService);
 
+  newestProducts: ProductSummary[] = [];
+  newestLoading = true;
   categories: Category[] = [];
   featuredProducts: ProductSummary[] = [];
   onSaleProducts: ProductSummary[] = [];
@@ -514,6 +654,17 @@ export class LandingComponent implements OnInit {
   addedProductId: string | null = null;
 
   ngOnInit(): void {
+    this.productService.getNewestProducts(4).subscribe({
+      next: (res) => {
+        this.newestProducts = res.data || [];
+        this.newestLoading = false;
+      },
+      error: () => {
+        this.newestProducts = [];
+        this.newestLoading = false;
+      }
+    });
+
     this.productService.getCategories().subscribe(res => {
       this.categories = res.data;
     });

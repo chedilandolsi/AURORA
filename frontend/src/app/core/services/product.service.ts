@@ -34,6 +34,11 @@ export class ProductService {
     return this.http.get<ApiResponse<PageResponse<ProductSummary>>>(`${environment.apiUrl}/products`, { params });
   }
 
+  getNewestProducts(limit = 5): Observable<ApiResponse<ProductSummary[]>> {
+    const params = new HttpParams().set('limit', limit.toString());
+    return this.http.get<ApiResponse<ProductSummary[]>>(`${environment.apiUrl}/products/newest`, { params });
+  }
+
   getFeaturedProducts(): Observable<ApiResponse<ProductSummary[]>> {
     return this.http.get<ApiResponse<ProductSummary[]>>(`${environment.apiUrl}/products/featured`);
   }

@@ -22,6 +22,8 @@ public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpec
 
     List<Product> findByIsFeaturedTrueAndIsActiveTrueOrderByCreatedAtDesc();
 
+    List<Product> findByIsActiveTrueAndStockQuantityGreaterThanOrderByCreatedAtDesc(int minStock, Pageable pageable);
+
     long countByStockQuantityLessThanEqualAndIsActiveTrue(int threshold);
 
     List<Product> findByDiscountPercentageGreaterThanAndIsActiveTrueOrderByDiscountPercentageDesc(int threshold);
