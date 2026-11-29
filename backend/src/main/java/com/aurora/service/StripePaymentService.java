@@ -117,6 +117,7 @@ public class StripePaymentService {
         // 3. Build Checkout Session Params
         SessionCreateParams.Builder sessionParamsBuilder = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setAllowPromotionCodes(true)
                 .setCustomerEmail(order.getCustomerEmail())
                 .setSuccessUrl(successUrl)
                 .setCancelUrl(cancelUrl)
@@ -220,14 +221,14 @@ public class StripePaymentService {
                 log.debug("EventDataObjectDeserializer as Session skipped: {}", e.getMessage());
             }
 
-            // Fallback: direct extraction from JSON payload for sandbox testing
+            // Fallback: direct extraction from raw JSON payload when API version differs from SDK
             if (sessionId == null) {
                 try {
                     com.fasterxml.jackson.databind.JsonNode rootNode = new com.fasterxml.jackson.databind.ObjectMapper().readTree(payload);
                     com.fasterxml.jackson.databind.JsonNode objNode = rootNode.path("data").path("object");
                     if (!objNode.isMissingNode()) {
-                        sessionId = objNode.has("id") ? objNode.get("id").asText() : null;
-                        paymentIntentId = objNode.has("payment_intent") ? objNode.get("payment_intent").asText() : null;
+                        sessionId = objNode.hasNonNull("id") ? objNode.get("id").asText() : null;
+                        paymentIntentId = objNode.hasNonNull("payment_intent") ? objNode.get("payment_intent").asText() : null;
                     }
                 } catch (Exception ex) {
                     log.warn("Fallback JSON parsing for session ID failed: {}", ex.getMessage());
@@ -235,10 +236,12 @@ public class StripePaymentService {
             }
 
             if (sessionId != null && !sessionId.isBlank()) {
-                if (paymentIntentId == null || paymentIntentId.isBlank()) {
-                    paymentIntentId = "pi_test_" + UUID.randomUUID().toString().substring(0, 8);
+                if (paymentIntentId == null || paymentIntentId.isBlank() || "null".equalsIgnoreCase(paymentIntentId)) {
+                    // 100%-off promotion codes settle with payment_status="no_payment_required" and payment_intent=null
+                    String suffix = sessionId.length() > 16 ? sessionId.substring(sessionId.length() - 16) : sessionId;
+                    paymentIntentId = "no_payment_required_" + suffix;
                 }
-                log.info("Payment confirmed via checkout.session.completed for session: {}", sessionId);
+                log.info("Payment confirmed via checkout.session.completed for session: {} (ref: {})", sessionId, paymentIntentId);
                 orderService.markOrderAsPaid(sessionId, paymentIntentId);
             } else {
                 log.warn("Could not find session ID in checkout.session.completed event");

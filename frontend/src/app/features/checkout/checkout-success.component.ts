@@ -25,24 +25,24 @@ import { OrderResponse } from '../../core/models/order.models';
           
           <!-- Top Badge: Confirmed vs Pending Confirmation -->
           <div class="text-center space-y-3 pb-6 border-b border-aurora-border/60">
-            <div *ngIf="order.status === 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-amber-50 border border-amber-300 text-amber-700 flex items-center justify-center mx-auto text-2xl">
+            <div *ngIf="order.status === 'PENDING_CONFIRMATION' || order.status === 'PENDING'" class="w-16 h-16 rounded-full bg-amber-50 border border-amber-300 text-amber-700 flex items-center justify-center mx-auto text-2xl">
               ⏳
             </div>
-            <div *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
+            <div *ngIf="order.status !== 'PENDING_CONFIRMATION' && order.status !== 'PENDING'" class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
               ✓
             </div>
 
-            <h1 *ngIf="order.status === 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
+            <h1 *ngIf="order.status === 'PENDING_CONFIRMATION' || order.status === 'PENDING'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               Payment Settled — Atelier Review in Progress
             </h1>
-            <h1 *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
+            <h1 *ngIf="order.status !== 'PENDING_CONFIRMATION' && order.status !== 'PENDING'" class="font-serif text-3xl font-bold text-aurora-navy tracking-tight">
               Order Confirmed &amp; In Preparation
             </h1>
 
-            <p *ngIf="order.status === 'PENDING_CONFIRMATION'" class="text-xs text-aurora-sand/70 max-w-md mx-auto leading-relaxed">
+            <p *ngIf="order.status === 'PENDING_CONFIRMATION' || order.status === 'PENDING'" class="text-xs text-aurora-sand/70 max-w-md mx-auto leading-relaxed">
               Your payment has settled securely. Master artisans in Kairouan are currently reviewing your piece for authentic wood grain verification before dispatching via DHL Express.
             </p>
-            <p *ngIf="order.status !== 'PENDING_CONFIRMATION'" class="text-xs text-aurora-sand/70 max-w-md mx-auto leading-relaxed">
+            <p *ngIf="order.status !== 'PENDING_CONFIRMATION' && order.status !== 'PENDING'" class="text-xs text-aurora-sand/70 max-w-md mx-auto leading-relaxed">
               Thank you for supporting authentic Tunisian craftsmanship. Master artisans in Kairouan are preparing your handcrafted wooden mask for international DHL Express dispatch.
             </p>
 
@@ -144,10 +144,15 @@ export class CheckoutSuccessComponent implements OnInit {
     });
   }
 
-  fetchOrderBySessionId(sessionId: string): void {
+  fetchOrderBySessionId(sessionId: string, attempt = 0): void {
     this.stripeService.getOrderConfirmationBySessionId(sessionId).subscribe({
       next: (res) => {
         this.order = res.data;
+        // If Stripe's async checkout.session.completed webhook is still in flight, re-poll briefly
+        if (this.order?.status === 'PENDING' && attempt < 5) {
+          setTimeout(() => this.fetchOrderBySessionId(sessionId, attempt + 1), 1500);
+          return;
+        }
         this.loading = false;
       },
       error: () => {

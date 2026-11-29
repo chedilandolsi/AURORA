@@ -248,7 +248,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 </div>
                 <div class="flex justify-between text-aurora-sand/70">
                   <span>DHL Express Courier</span>
-                  <span class="font-medium" [class.text-emerald-700]="cartService.formattedShipping() === 'FREE'" [class.text-white]="cartService.formattedShipping() !== 'FREE'">
+                  <span class="font-medium" [class.text-emerald-700]="cartService.formattedShipping() === 'FREE'" [class.text-aurora-navy]="cartService.formattedShipping() !== 'FREE'">
                     {{ cartService.formattedShipping() }}
                   </span>
                 </div>
