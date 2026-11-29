@@ -54,7 +54,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 To prevent automated API exploitation and maintain zero operational costs, registered collectors receive <strong>3 free AI wall simulations</strong> each month.
               </p>
             </div>
-            <a routerLink="/auth" class="px-5 py-2.5 rounded-xl bg-aurora-gold text-aurora-darker font-bold uppercase tracking-wider text-xs whitespace-nowrap shadow-lg hover:bg-aurora-goldLight transition-colors">
+            <a routerLink="/auth" class="px-5 py-2.5 rounded-xl bg-aurora-gold text-white font-bold uppercase tracking-wider text-xs whitespace-nowrap shadow-lg hover:bg-aurora-goldLight transition-colors">
               Sign In to Simulate
             </a>
           </div>
@@ -161,7 +161,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               *ngIf="selectedFile && authService.currentUser()"
               (click)="runSimulation()" 
               [disabled]="loading || (quota && quota.remainingQuota <= 0)"
-              class="w-full py-4 rounded-2xl bg-gradient-to-r from-aurora-gold via-amber-400 to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
               <span *ngIf="!loading">Generate AI Wall Preview</span>
               <span *ngIf="loading">{{ loadingStepText }}</span>
               <div *ngIf="loading" class="w-4 h-4 border-2 border-aurora-darker border-t-transparent rounded-full animate-spin"></div>
@@ -194,13 +194,13 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 <button 
                   (click)="activeView = 'composite'"
                   class="px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition-all"
-                  [ngClass]="activeView === 'composite' ? 'bg-aurora-gold text-aurora-darker' : 'text-aurora-sand hover:text-white'">
+                  [ngClass]="activeView === 'composite' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-white'">
                   AI Simulated Wall
                 </button>
                 <button 
                   (click)="activeView = 'original'"
                   class="px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition-all"
-                  [ngClass]="activeView === 'original' ? 'bg-aurora-gold text-aurora-darker' : 'text-aurora-sand hover:text-white'">
+                  [ngClass]="activeView === 'original' ? 'bg-aurora-gold text-white' : 'text-aurora-sand hover:text-white'">
                   Original Wall Photo
                 </button>
               </div>
@@ -225,7 +225,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
               <button 
                 (click)="addToCartAndClose()"
-                class="py-3 px-4 rounded-xl bg-aurora-gold text-aurora-darker font-bold uppercase tracking-wider text-xs hover:bg-aurora-goldLight transition-colors shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
+                class="py-3 px-4 rounded-xl bg-aurora-gold text-white font-bold uppercase tracking-wider text-xs hover:bg-aurora-goldLight transition-colors shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
                 <span>Acquire This Mask</span>
                 <span>→</span>
               </button>

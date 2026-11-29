@@ -55,6 +55,9 @@ public class CreateProductRequest {
     private Boolean isFeatured = false;
 
     @Builder.Default
+    private Boolean isCategoryCover = false;
+
+    @Builder.Default
     private Boolean isActive = true;
 
     private String artisanNotes;

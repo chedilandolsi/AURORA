@@ -36,7 +36,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <p class="text-xs text-aurora-sand/60 max-w-sm mx-auto">
             Explore our curated catalog of rare Mediterranean olive wood and Saharan cedar masks.
           </p>
-          <a routerLink="/catalog" class="inline-block mt-4 px-6 py-3 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors">
+          <a routerLink="/catalog" class="inline-block mt-4 px-6 py-3 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors">
             Discover Catalog
           </a>
         </div>
@@ -152,7 +152,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <!-- Checkout CTA -->
               <button 
                 routerLink="/checkout"
-                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-aurora-gold via-amber-400 to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-gold/20 transition-all flex items-center justify-center gap-2">
+                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-crimson/25 transition-all flex items-center justify-center gap-2">
                 <span>Proceed to Checkout</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

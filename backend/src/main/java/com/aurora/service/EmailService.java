@@ -103,20 +103,15 @@ public class EmailService {
     }
 
     private String buildEmailHeaderHtml() {
-        return "    <div style='background:linear-gradient(135deg, #1c1813 0%, #2b2318 100%);padding:36px 30px;border-bottom:1px solid #3d3220;text-align:center;'>"
-                + "      <div style='margin-bottom:10px;'>"
-                + "        <svg width='52' height='40' viewBox='0 0 400 320' fill='none' stroke='#C5A059' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle;'>"
-                + "          <path d='M 80 80 C 145 47 255 47 320 80' stroke-width='16' />"
-                + "          <path d='M 80 113 C 145 71 255 71 320 113' stroke-width='15' />"
-                + "          <path d='M 90 117 C 145 163 255 163 310 117' stroke-width='15' />"
-                + "          <circle cx='200' cy='113' r='32' fill='#C5A059' stroke='none' />"
-                + "          <path d='M 95 123 C 140 185 210 235 315 215' stroke-width='16' />"
-                + "          <path d='M 262 137 C 272 170 298 177 298 203 C 298 237 252 247 242 213 C 234 189 264 171 282 187 C 292 195 290 210 280 213 C 270 215 265 205 270 199' stroke-width='15' />"
-                + "        </svg>"
+        return "    <div style='background:linear-gradient(135deg, #0a0f2c 0%, #121943 100%);padding:36px 30px;border-bottom:2px solid #cb203a;text-align:center;'>"
+                + "      <div style='margin-bottom:12px;'>"
+                + "        <span style='display:inline-block;background:#ffffff;border-radius:14px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,0.35);'>"
+                + "          <img src='https://aurora-creation-atelier.vercel.app/assets/logo-mark.png' alt='AURORA Atelier' width='48' height='48' style='display:block;width:48px;height:48px;object-fit:contain;' />"
+                + "        </span>"
                 + "      </div>"
-                + "      <h1 style='margin:0;font-size:26px;font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:4px;color:#ffffff;text-transform:uppercase;'>A U R O R A</h1>"
-                + "      <div style='font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#d4af37;margin-top:6px;font-weight:600;'>Atelier Artisanal</div>"
-                + "      <div style='font-size:11px;color:#a89b88;margin-top:4px;'>Sidi Bou Saïd • Carthage • Kairouan</div>"
+                + "      <h1 style='margin:0;font-size:26px;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:4px;color:#ffffff;text-transform:uppercase;'>A U R O R A</h1>"
+                + "      <div style='font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#e0334e;margin-top:6px;font-weight:600;'>Atelier Artisanal</div>"
+                + "      <div style='font-size:11px;color:#9ea7c4;margin-top:4px;'>Sidi Bou Saïd • Carthage • Kairouan</div>"
                 + "    </div>";
     }
 
@@ -128,25 +123,25 @@ public class EmailService {
         return "<!DOCTYPE html>"
                 + "<html>"
                 + "<head><meta charset='UTF-8'></head>"
-                + "<body style='margin:0;padding:0;background-color:#0d0c0a;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#f3efe6;'>"
-                + "  <div style='max-width:640px;margin:30px auto;background:#161513;border:1px solid #2e281f;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
+                + "<body style='margin:0;padding:0;background-color:#070a1c;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#eef0f8;'>"
+                + "  <div style='max-width:640px;margin:30px auto;background:#0e1435;border:1px solid #242e66;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
                 + buildEmailHeaderHtml()
                 + "    <div style='padding:32px 30px;'>"
-                + "      <h2 style='font-size:20px;font-weight:400;color:#f0e6d2;margin-top:0;'>Order Reservation Received</h2>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Dear " + escapeHtml(order.getCustomerName()) + ",</p>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>We have received your reservation order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> placed on " + formattedDate + ". Your reserved pieces have been placed on hold in our atelier.</p>"
-                + "      <div style='background:#1f1c17;border-left:3px solid #d4af37;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;'>"
-                + "        <div style='color:#e6c975;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px;'>Status: Awaiting Master Artisan Confirmation</div>"
-                + "        <p style='color:#a89b88;margin:6px 0 0;font-size:13px;line-height:1.5;'>Our atelier master will inspect inventory authenticity and approve fulfillment. You will receive an instant notification once confirmed.</p>"
+                + "      <h2 style='font-size:20px;font-weight:500;color:#ffffff;margin-top:0;'>Order Reservation Received</h2>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Dear " + escapeHtml(order.getCustomerName()) + ",</p>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>We have received your reservation order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> placed on " + formattedDate + ". Your reserved pieces have been placed on hold in our atelier.</p>"
+                + "      <div style='background:#121943;border-left:3px solid #cb203a;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;'>"
+                + "        <div style='color:#ff6b81;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px;'>Status: Awaiting Master Artisan Confirmation</div>"
+                + "        <p style='color:#b5bdd6;margin:6px 0 0;font-size:13px;line-height:1.5;'>Our atelier master will inspect inventory authenticity and approve fulfillment. You will receive an instant notification once confirmed.</p>"
                 + "      </div>"
                 + buildItemsTableHtml(order)
-                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #2a241b;color:#8a7f70;font-size:12px;line-height:1.6;'>"
+                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #222b5e;color:#939cb8;font-size:12px;line-height:1.6;'>"
                 + "        <strong>Shipping Destination:</strong><br/>"
                 + escapeHtml(order.getShippingAddressLine1()) + (order.getShippingAddressLine2() != null && !order.getShippingAddressLine2().isBlank() ? ", " + escapeHtml(order.getShippingAddressLine2()) : "") + "<br/>"
                 + escapeHtml(order.getShippingCity()) + ", " + escapeHtml(order.getShippingPostalCode()) + " (" + escapeHtml(order.getShippingCountry()) + ")<br/>"
                 + "      </div>"
                 + "    </div>"
-                + "    <div style='background:#100f0d;padding:20px;text-align:center;font-size:11px;color:#6b6255;border-top:1px solid #201c16;'>"
+                + "    <div style='background:#090d24;padding:20px;text-align:center;font-size:11px;color:#7c85a6;border-top:1px solid #1c2454;'>"
                 + "      AURORA — High Artisanal Tunisian Wooden Masks • Handcrafted in Tunisia • Worldwide DHL Express Delivery"
                 + "    </div>"
                 + "  </div>"
@@ -162,25 +157,25 @@ public class EmailService {
         return "<!DOCTYPE html>"
                 + "<html>"
                 + "<head><meta charset='UTF-8'></head>"
-                + "<body style='margin:0;padding:0;background-color:#0d0c0a;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#f3efe6;'>"
-                + "  <div style='max-width:640px;margin:30px auto;background:#161513;border:1px solid #2e281f;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
+                + "<body style='margin:0;padding:0;background-color:#070a1c;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#eef0f8;'>"
+                + "  <div style='max-width:640px;margin:30px auto;background:#0e1435;border:1px solid #242e66;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
                 + buildEmailHeaderHtml()
                 + "    <div style='padding:32px 30px;'>"
                 + "      <div style='display:inline-block;padding:6px 14px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);border-radius:20px;color:#4ade80;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;'>✓ Order Confirmed</div>"
-                + "      <h2 style='font-size:22px;font-weight:400;color:#f0e6d2;margin-top:0;'>Your Mask Collection is Being Prepared</h2>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Cher/Chère " + escapeHtml(order.getCustomerName()) + ",</p>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>We are delighted to confirm your order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong>. Our master craftsmen in Sidi Bou Saïd have inspected your chosen masks, oiled them with native Mediterranean olive wood balm, and are preparing your collection for museum-grade packaging and DHL Express courier dispatch.</p>"
+                + "      <h2 style='font-size:22px;font-weight:500;color:#ffffff;margin-top:0;'>Your Mask Collection is Being Prepared</h2>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Cher/Chère " + escapeHtml(order.getCustomerName()) + ",</p>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>We are delighted to confirm your order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong>. Our master craftsmen in Sidi Bou Saïd have inspected your chosen masks, oiled them with native Mediterranean olive wood balm, and are preparing your collection for museum-grade packaging and DHL Express courier dispatch.</p>"
                 + (order.getReviewNote() != null && !order.getReviewNote().isBlank()
-                    ? "<div style='background:#1f1c17;border-left:3px solid #d4af37;padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:13px;color:#d8ccba;font-style:italic;'>\"" + escapeHtml(order.getReviewNote()) + "\"<br/><span style='font-size:11px;color:#8a7f70;font-style:normal;'>— Atelier Artisan Reviewer</span></div>"
+                    ? "<div style='background:#121943;border-left:3px solid #cb203a;padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:13px;color:#e4e8f5;font-style:italic;'>\"" + escapeHtml(order.getReviewNote()) + "\"<br/><span style='font-size:11px;color:#939cb8;font-style:normal;'>— Atelier Artisan Reviewer</span></div>"
                     : "")
                 + buildItemsTableHtml(order)
-                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #2a241b;color:#8a7f70;font-size:12px;line-height:1.6;'>"
+                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #222b5e;color:#939cb8;font-size:12px;line-height:1.6;'>"
                 + "        <strong>Delivery Address:</strong><br/>"
                 + escapeHtml(order.getShippingAddressLine1()) + (order.getShippingAddressLine2() != null && !order.getShippingAddressLine2().isBlank() ? ", " + escapeHtml(order.getShippingAddressLine2()) : "") + "<br/>"
                 + escapeHtml(order.getShippingCity()) + ", " + escapeHtml(order.getShippingPostalCode()) + " (" + escapeHtml(order.getShippingCountry()) + ")<br/>"
                 + "      </div>"
                 + "    </div>"
-                + "    <div style='background:#100f0d;padding:20px;text-align:center;font-size:11px;color:#6b6255;border-top:1px solid #201c16;'>"
+                + "    <div style='background:#090d24;padding:20px;text-align:center;font-size:11px;color:#7c85a6;border-top:1px solid #1c2454;'>"
                 + "      AURORA — High Artisanal Tunisian Wooden Masks • Handcrafted in Tunisia • Worldwide DHL Express Delivery"
                 + "    </div>"
                 + "  </div>"
@@ -192,20 +187,20 @@ public class EmailService {
         return "<!DOCTYPE html>"
                 + "<html>"
                 + "<head><meta charset='UTF-8'></head>"
-                + "<body style='margin:0;padding:0;background-color:#0d0c0a;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#f3efe6;'>"
-                + "  <div style='max-width:640px;margin:30px auto;background:#161513;border:1px solid #2e281f;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
+                + "<body style='margin:0;padding:0;background-color:#070a1c;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#eef0f8;'>"
+                + "  <div style='max-width:640px;margin:30px auto;background:#0e1435;border:1px solid #242e66;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
                 + buildEmailHeaderHtml()
                 + "    <div style='padding:32px 30px;'>"
-                + "      <div style='display:inline-block;padding:6px 14px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:20px;color:#ef4444;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;'>Order Status Update</div>"
-                + "      <h2 style='font-size:22px;font-weight:400;color:#f0e6d2;margin-top:0;'>Regarding Your Order #" + escapeHtml(order.getOrderNumber()) + "</h2>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Dear " + escapeHtml(order.getCustomerName()) + ",</p>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Thank you for your interest in our artisanal Tunisian wooden mask gallery. After review by our atelier team, we regret to inform you that we are unable to fulfill order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> at this time.</p>"
+                + "      <div style='display:inline-block;padding:6px 14px;background:rgba(203,32,58,0.18);border:1px solid rgba(203,32,58,0.45);border-radius:20px;color:#ff6b81;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;'>Order Status Update</div>"
+                + "      <h2 style='font-size:22px;font-weight:500;color:#ffffff;margin-top:0;'>Regarding Your Order #" + escapeHtml(order.getOrderNumber()) + "</h2>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Dear " + escapeHtml(order.getCustomerName()) + ",</p>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Thank you for your interest in our artisanal Tunisian wooden mask gallery. After review by our atelier team, we regret to inform you that we are unable to fulfill order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> at this time.</p>"
                 + (reason != null && !reason.isBlank()
-                    ? "<div style='background:#1f1717;border-left:3px solid #ef4444;padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:13px;color:#e8c6c6;'><strong>Artisan Note:</strong> " + escapeHtml(reason) + "</div>"
+                    ? "<div style='background:#1f1224;border-left:3px solid #cb203a;padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;font-size:13px;color:#f5cfd6;'><strong>Artisan Note:</strong> " + escapeHtml(reason) + "</div>"
                     : "")
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>No charges were incurred, and any reserved atelier items have been released back to our catalog. If you have questions or wish to explore alternative bespoke commissions, please feel free to reply directly to this message.</p>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>No charges were incurred, and any reserved atelier items have been released back to our catalog. If you have questions or wish to explore alternative bespoke commissions, please feel free to reply directly to this message.</p>"
                 + "    </div>"
-                + "    <div style='background:#100f0d;padding:20px;text-align:center;font-size:11px;color:#6b6255;border-top:1px solid #201c16;'>"
+                + "    <div style='background:#090d24;padding:20px;text-align:center;font-size:11px;color:#7c85a6;border-top:1px solid #1c2454;'>"
                 + "      AURORA — High Artisanal Tunisian Wooden Masks • Handcrafted in Tunisia • Worldwide DHL Express Delivery"
                 + "    </div>"
                 + "  </div>"
@@ -217,27 +212,27 @@ public class EmailService {
         return "<!DOCTYPE html>"
                 + "<html>"
                 + "<head><meta charset='UTF-8'></head>"
-                + "<body style='margin:0;padding:0;background-color:#0d0c0a;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#f3efe6;'>"
-                + "  <div style='max-width:640px;margin:30px auto;background:#161513;border:1px solid #2e281f;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
+                + "<body style='margin:0;padding:0;background-color:#070a1c;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;color:#eef0f8;'>"
+                + "  <div style='max-width:640px;margin:30px auto;background:#0e1435;border:1px solid #242e66;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);'>"
                 + buildEmailHeaderHtml()
                 + "    <div style='padding:32px 30px;'>"
-                + "      <div style='display:inline-block;padding:6px 14px;background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.3);border-radius:20px;color:#d4af37;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;'>✈ Dispatched via DHL Express</div>"
-                + "      <h2 style='font-size:22px;font-weight:400;color:#f0e6d2;margin-top:0;'>Your Mask Collection is On the Way</h2>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Cher/Chère " + escapeHtml(order.getCustomerName()) + ",</p>"
-                + "      <p style='color:#bbb0a0;line-height:1.6;'>Great news from the atelier: your order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> has been handed over to DHL Express with priority diplomatic handling.</p>"
-                + "      <div style='background:#1f1c17;border:1px solid #3d3220;padding:20px;margin:24px 0;border-radius:8px;text-align:center;'>"
-                + "        <div style='color:#8a7f70;font-size:11px;text-transform:uppercase;letter-spacing:2px;'>DHL Express Waybill / Tracking Reference</div>"
+                + "      <div style='display:inline-block;padding:6px 14px;background:rgba(203,32,58,0.18);border:1px solid rgba(203,32,58,0.45);border-radius:20px;color:#ff6b81;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;'>✈ Dispatched via DHL Express</div>"
+                + "      <h2 style='font-size:22px;font-weight:500;color:#ffffff;margin-top:0;'>Your Mask Collection is On the Way</h2>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Cher/Chère " + escapeHtml(order.getCustomerName()) + ",</p>"
+                + "      <p style='color:#c7cde0;line-height:1.6;'>Great news from the atelier: your order <strong>#" + escapeHtml(order.getOrderNumber()) + "</strong> has been handed over to DHL Express with priority diplomatic handling.</p>"
+                + "      <div style='background:#121943;border:1px solid #2b3778;padding:20px;margin:24px 0;border-radius:8px;text-align:center;'>"
+                + "        <div style='color:#9ea7c4;font-size:11px;text-transform:uppercase;letter-spacing:2px;'>DHL Express Waybill / Tracking Reference</div>"
                 + "        <div style='color:#ffffff;font-size:20px;font-family:monospace;font-weight:bold;letter-spacing:3px;margin:8px 0;'>" + escapeHtml(order.getTrackingNumber()) + "</div>"
-                + "        <p style='color:#a89b88;font-size:12px;margin:0;'>Live tracking timeline is now active in your Aurora account.</p>"
+                + "        <p style='color:#b5bdd6;font-size:12px;margin:0;'>Live tracking timeline is now active in your Aurora account.</p>"
                 + "      </div>"
                 + buildItemsTableHtml(order)
-                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #2a241b;color:#8a7f70;font-size:12px;line-height:1.6;'>"
+                + "      <div style='margin-top:28px;padding-top:20px;border-top:1px solid #222b5e;color:#939cb8;font-size:12px;line-height:1.6;'>"
                 + "        <strong>Courier Destination:</strong><br/>"
                 + escapeHtml(order.getShippingAddressLine1()) + "<br/>"
                 + escapeHtml(order.getShippingCity()) + ", " + escapeHtml(order.getShippingPostalCode()) + " (" + escapeHtml(order.getShippingCountry()) + ")<br/>"
                 + "      </div>"
                 + "    </div>"
-                + "    <div style='background:#100f0d;padding:20px;text-align:center;font-size:11px;color:#6b6255;border-top:1px solid #201c16;'>"
+                + "    <div style='background:#090d24;padding:20px;text-align:center;font-size:11px;color:#7c85a6;border-top:1px solid #1c2454;'>"
                 + "      AURORA — High Artisanal Tunisian Wooden Masks • Handcrafted in Tunisia • Worldwide DHL Express Delivery"
                 + "    </div>"
                 + "  </div>"
@@ -247,9 +242,9 @@ public class EmailService {
 
     private String buildItemsTableHtml(Order order) {
         StringBuilder sb = new StringBuilder();
-        sb.append("<div style='margin-top:24px;border:1px solid #29241d;border-radius:8px;overflow:hidden;'>");
+        sb.append("<div style='margin-top:24px;border:1px solid #222b5e;border-radius:8px;overflow:hidden;'>");
         sb.append("<table style='width:100%;border-collapse:collapse;font-size:13px;text-align:left;'>");
-        sb.append("<tr style='background:#1c1914;color:#a89b88;border-bottom:1px solid #29241d;'>");
+        sb.append("<tr style='background:#121943;color:#b5bdd6;border-bottom:1px solid #222b5e;'>");
         sb.append("<th style='padding:12px 14px;'>Mask</th>");
         sb.append("<th style='padding:12px 14px;text-align:center;'>Qty</th>");
         sb.append("<th style='padding:12px 14px;text-align:right;'>Price</th>");
@@ -257,28 +252,28 @@ public class EmailService {
 
         if (order.getItems() != null) {
             for (OrderItem item : order.getItems()) {
-                sb.append("<tr style='border-bottom:1px solid #241f17;'>");
-                sb.append("<td style='padding:12px 14px;color:#e0d8cc;'><strong>").append(escapeHtml(item.getProductName())).append("</strong>");
+                sb.append("<tr style='border-bottom:1px solid #1b2350;'>");
+                sb.append("<td style='padding:12px 14px;color:#eef0f8;'><strong>").append(escapeHtml(item.getProductName())).append("</strong>");
                 if (item.getProductWoodType() != null && !item.getProductWoodType().isBlank()) {
-                    sb.append("<br/><span style='font-size:11px;color:#8a7f70;'>").append(escapeHtml(item.getProductWoodType())).append("</span>");
+                    sb.append("<br/><span style='font-size:11px;color:#939cb8;'>").append(escapeHtml(item.getProductWoodType())).append("</span>");
                 }
                 sb.append("</td>");
-                sb.append("<td style='padding:12px 14px;text-align:center;color:#bbb0a0;'>").append(item.getQuantity()).append("</td>");
-                sb.append("<td style='padding:12px 14px;text-align:right;color:#d4af37;'>").append(formatMoney(item.getTotalPrice(), order.getCurrency())).append("</td>");
+                sb.append("<td style='padding:12px 14px;text-align:center;color:#c7cde0;'>").append(item.getQuantity()).append("</td>");
+                sb.append("<td style='padding:12px 14px;text-align:right;color:#ff6b81;font-weight:600;'>").append(formatMoney(item.getTotalPrice(), order.getCurrency())).append("</td>");
                 sb.append("</tr>");
             }
         }
 
-        sb.append("<tr style='background:#161310;'>");
-        sb.append("<td colspan='2' style='padding:10px 14px;color:#8a7f70;'>Shipping (DHL Express)</td>");
-        sb.append("<td style='padding:10px 14px;text-align:right;color:#8a7f70;'>")
+        sb.append("<tr style='background:#0b102b;'>");
+        sb.append("<td colspan='2' style='padding:10px 14px;color:#939cb8;'>Shipping (DHL Express)</td>");
+        sb.append("<td style='padding:10px 14px;text-align:right;color:#939cb8;'>")
                 .append(order.getShippingAmount().compareTo(BigDecimal.ZERO) == 0 ? "FREE" : formatMoney(order.getShippingAmount(), order.getCurrency()))
                 .append("</td>");
         sb.append("</tr>");
 
-        sb.append("<tr style='background:#1a1612;font-weight:600;border-top:1px solid #332a1e;'>");
-        sb.append("<td colspan='2' style='padding:12px 14px;color:#f3efe6;'>Total Investment</td>");
-        sb.append("<td style='padding:12px 14px;text-align:right;color:#d4af37;font-size:15px;'>")
+        sb.append("<tr style='background:#121943;font-weight:600;border-top:1px solid #2b3778;'>");
+        sb.append("<td colspan='2' style='padding:12px 14px;color:#ffffff;'>Total Investment</td>");
+        sb.append("<td style='padding:12px 14px;text-align:right;color:#ffffff;font-size:15px;'>")
                 .append(formatMoney(order.getTotalAmount(), order.getCurrency()))
                 .append("</td>");
         sb.append("</tr>");

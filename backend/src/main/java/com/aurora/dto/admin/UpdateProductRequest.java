@@ -25,6 +25,7 @@ public class UpdateProductRequest {
     private Integer discountPercentage;
     private Integer stockQuantity;
     private Boolean isFeatured;
+    private Boolean isCategoryCover;
     private Boolean isActive;
     private String artisanNotes;
     private List<String> imageUrls;

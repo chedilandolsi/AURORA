@@ -49,7 +49,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <p class="text-aurora-sand/80 mt-0.5">Orders placed while signed in are automatically synchronized with your personal collector profile.</p>
             </div>
           </div>
-          <a routerLink="/auth" class="px-5 py-2.5 rounded-xl bg-aurora-gold text-aurora-darker font-bold uppercase tracking-wider text-xs whitespace-nowrap">
+          <a routerLink="/auth" class="px-5 py-2.5 rounded-xl bg-aurora-gold text-white font-bold uppercase tracking-wider text-xs whitespace-nowrap">
             Sign In Now
           </a>
         </div>
@@ -60,7 +60,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             (click)="activeFilter = null"
             class="px-4 py-2 rounded-xl text-xs font-medium transition-all"
             [class.bg-aurora-gold]="activeFilter === null"
-            [class.text-aurora-darker]="activeFilter === null"
+            [class.text-white]="activeFilter === null"
             [class.text-aurora-sand]="activeFilter !== null"
             [class.hover:text-white]="activeFilter !== null">
             All Orders ({{ orders.length }})
@@ -148,7 +148,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <p class="text-xs text-aurora-sand/60 max-w-md mx-auto">
             You currently have no orders matching this filter. Explore our curated gallery of olive wood and Barbary fig wood masks to begin your collection.
           </p>
-          <a routerLink="/catalog" class="inline-block px-6 py-3 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors">
+          <a routerLink="/catalog" class="inline-block px-6 py-3 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors">
             Explore Masterpiece Masks
           </a>
         </div>

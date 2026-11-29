@@ -51,6 +51,7 @@ export interface CreateProductPayload {
   discountPercentage?: number;
   stockQuantity: number;
   isFeatured?: boolean;
+  isCategoryCover?: boolean;
   isActive?: boolean;
   artisanNotes?: string;
   imageUrls?: string[];

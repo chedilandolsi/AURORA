@@ -16,12 +16,12 @@ import { AuthService } from '../../core/services/auth.service';
           <!-- Logo & Admin Badge -->
           <div class="p-6 border-b border-aurora-border/60">
             <a routerLink="/" class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-aurora-card border border-aurora-gold/40 flex items-center justify-center p-1.5 shadow-md">
-                <img src="assets/logo-mark.svg" alt="Aurora Logo" class="w-full h-full object-contain" />
+              <div class="w-10 h-10 rounded-xl bg-white border border-white/80 flex items-center justify-center p-1 shadow-md shadow-black/30">
+                <img src="assets/logo-mark.png?v=20261129" alt="Aurora Logo" class="w-full h-full object-contain" />
               </div>
               <div>
                 <span class="font-serif text-lg font-bold tracking-widest text-white">AURORA</span>
-                <span class="block text-[8px] uppercase tracking-widest text-aurora-gold font-sans -mt-0.5">Atelier Director</span>
+                <span class="block text-[8px] uppercase tracking-widest text-aurora-crimsonLight font-sans font-semibold -mt-0.5">Atelier Director</span>
               </div>
             </a>
           </div>

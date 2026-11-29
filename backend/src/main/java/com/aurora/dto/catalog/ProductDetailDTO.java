@@ -30,6 +30,8 @@ public class ProductDetailDTO {
     private Integer discountPercentage;
     private Integer stockQuantity;
     private Boolean isFeatured;
+    private Boolean isCategoryCover;
+    private Boolean isActive;
     private String artisanNotes;
     private Long categoryId;
     private String categoryName;

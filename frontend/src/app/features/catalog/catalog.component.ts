@@ -36,7 +36,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               (click)="selectCategory('')" 
               class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors"
               [class.bg-aurora-gold]="!selectedCategorySlug"
-              [class.text-aurora-darker]="!selectedCategorySlug"
+              [class.text-white]="!selectedCategorySlug"
               [class.bg-aurora-darker]="selectedCategorySlug"
               [class.text-aurora-sand]="selectedCategorySlug"
               [class.border]="selectedCategorySlug"
@@ -49,7 +49,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               (click)="selectCategory(cat.slug)" 
               class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors"
               [class.bg-aurora-gold]="selectedCategorySlug === cat.slug"
-              [class.text-aurora-darker]="selectedCategorySlug === cat.slug"
+              [class.text-white]="selectedCategorySlug === cat.slug"
               [class.bg-aurora-darker]="selectedCategorySlug !== cat.slug"
               [class.text-aurora-sand]="selectedCategorySlug !== cat.slug"
               [class.border]="selectedCategorySlug !== cat.slug"
@@ -102,7 +102,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <div *ngIf="!loading && products.length === 0" class="py-24 text-center bg-aurora-card rounded-2xl border border-aurora-border p-8">
           <p class="font-serif text-lg text-white">No masks found matching criteria</p>
           <p class="text-xs text-aurora-sand/60 mt-1">Try clearing filters or searching for alternative wood types.</p>
-          <button (click)="resetFilters()" class="mt-4 px-4 py-2 bg-aurora-gold text-aurora-darker font-semibold text-xs rounded-lg">
+          <button (click)="resetFilters()" class="mt-4 px-4 py-2 bg-aurora-gold text-white font-semibold text-xs rounded-lg">
             Reset Filters
           </button>
         </div>
@@ -171,7 +171,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
               <button 
                 (click)="cartService.addToCart(product)"
-                class="px-4 py-2.5 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-md shadow-aurora-gold/10">
+                class="px-4 py-2.5 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-md shadow-aurora-gold/10">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>

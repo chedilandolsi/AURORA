@@ -139,7 +139,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <a 
                 routerLink="/catalog" 
                 (click)="cartService.closeDrawer()" 
-                class="px-5 py-2.5 rounded-lg bg-aurora-gold text-aurora-darker font-semibold text-xs tracking-wider uppercase hover:bg-aurora-goldLight transition-colors">
+                class="px-5 py-2.5 rounded-lg bg-aurora-gold text-white font-semibold text-xs tracking-wider uppercase hover:bg-aurora-goldLight transition-colors">
                 Discover Catalog
               </a>
             </div>
@@ -168,7 +168,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
           <div class="space-y-2">
             <button 
               (click)="goToCheckout()" 
-              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-widest hover:brightness-105 transition-all shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
+              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center justify-center gap-2">
               <span>Proceed to Checkout</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

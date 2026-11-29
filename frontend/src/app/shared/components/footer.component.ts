@@ -66,12 +66,12 @@ import { RouterLink } from '@angular/router';
           
           <div class="md:col-span-2 space-y-4">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-aurora-card border border-aurora-gold/30 flex items-center justify-center p-1.5 shadow-md">
-                <img src="assets/logo-mark.svg" alt="Aurora Logo" class="w-full h-full object-contain" />
+              <div class="w-10 h-10 rounded-xl bg-white border border-white/80 flex items-center justify-center p-1 shadow-md shadow-black/30">
+                <img src="assets/logo-mark.png?v=20261129" alt="Aurora Logo" class="w-full h-full object-contain" />
               </div>
               <div class="flex flex-col">
                 <span class="font-serif text-xl font-bold tracking-[0.2em] text-white">AURORA</span>
-                <span class="text-[8px] uppercase tracking-[0.25em] text-aurora-gold/80 -mt-0.5">ATELIER ARTISANAL</span>
+                <span class="text-[8px] uppercase tracking-[0.25em] text-aurora-crimsonLight -mt-0.5 font-semibold">ATELIER ARTISANAL</span>
               </div>
             </div>
             <p class="text-xs text-aurora-sand/70 leading-relaxed max-w-sm">
@@ -85,10 +85,9 @@ import { RouterLink } from '@angular/router';
           <div>
             <h5 class="font-serif text-sm font-semibold text-white tracking-wider mb-4 uppercase">Collections</h5>
             <ul class="space-y-2 text-xs text-aurora-sand/70">
-              <li><a routerLink="/catalog" [queryParams]="{category: 'tribal-masks'}" class="hover:text-aurora-gold transition-colors">Tribal Ancestral</a></li>
-              <li><a routerLink="/catalog" [queryParams]="{category: 'modern-minimalist'}" class="hover:text-aurora-gold transition-colors">Modern Minimalist</a></li>
-              <li><a routerLink="/catalog" [queryParams]="{category: 'wall-sculptures'}" class="hover:text-aurora-gold transition-colors">Wall Sculptures</a></li>
-              <li><a routerLink="/catalog" [queryParams]="{category: 'ceremonial'}" class="hover:text-aurora-gold transition-colors">Ceremonial Relics</a></li>
+              <li><a routerLink="/catalog" [queryParams]="{category: 'abstract'}" class="hover:text-aurora-gold transition-colors">Abstract Masks</a></li>
+              <li><a routerLink="/catalog" [queryParams]="{category: 'animals'}" class="hover:text-aurora-gold transition-colors">Animal Spirit Masks</a></li>
+              <li><a routerLink="/catalog" [queryParams]="{category: 'people'}" class="hover:text-aurora-gold transition-colors">People &amp; Ancestral</a></li>
               <li><a routerLink="/catalog" class="hover:text-aurora-gold transition-colors">All Masterpieces</a></li>
             </ul>
           </div>
@@ -111,7 +110,7 @@ import { RouterLink } from '@angular/router';
                 type="email" 
                 placeholder="collector@domain.com" 
                 class="bg-aurora-card border border-aurora-border rounded-lg px-3 py-2 text-xs text-white placeholder-aurora-sand/40 focus:outline-none focus:border-aurora-gold w-full" />
-              <button class="px-3 py-2 bg-aurora-gold text-aurora-darker font-semibold rounded-lg text-xs hover:bg-aurora-goldLight transition-colors">
+              <button class="px-3 py-2 bg-aurora-gold text-white font-semibold rounded-lg text-xs hover:bg-aurora-goldLight transition-colors">
                 Join
               </button>
             </div>

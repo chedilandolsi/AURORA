@@ -69,7 +69,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
 
               <!-- Top Right: Discount Badge & Grain Inspect Button -->
               <div class="absolute top-4 right-4 flex items-center gap-2 z-10">
-                <span *ngIf="product.discountPercentage > 0" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-lg animate-pulse">
+                <span *ngIf="product.discountPercentage > 0" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-aurora-crimsonDeep to-aurora-crimsonLight text-white shadow-lg animate-pulse">
                   -{{ product.discountPercentage }}% Collector Privilege
                 </span>
 
@@ -255,7 +255,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                 <button 
                   (click)="addToCart()"
                   [disabled]="product.stockQuantity <= 0"
-                  class="flex-1 py-4 px-6 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 shadow-xl shadow-aurora-gold/20 transition-all transform hover:-translate-y-0.5 disabled:opacity-40 disabled:transform-none">
+                  class="flex-1 py-4 px-6 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-white font-bold text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 shadow-xl shadow-aurora-gold/20 transition-all transform hover:-translate-y-0.5 disabled:opacity-40 disabled:transform-none">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                   </svg>
@@ -272,7 +272,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
               </button>
 
               <!-- AI Wall Simulation CTA -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-aurora-gold/15 via-amber-500/10 to-transparent border border-aurora-gold/50 flex items-center justify-between gap-4 shadow-lg shadow-aurora-gold/5">
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-aurora-crimson/20 via-aurora-navy/40 to-transparent border border-aurora-gold/50 flex items-center justify-between gap-4 shadow-lg shadow-aurora-gold/5">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-aurora-gold/20 border border-aurora-gold/40 text-aurora-gold flex items-center justify-center text-lg shadow-inner">
                     ✨
@@ -289,7 +289,7 @@ import { WallSimulationModalComponent } from '../ai-simulation/wall-simulation-m
                 <button 
                   type="button"
                   (click)="showSimulationModal = true"
-                  class="px-4 py-2.5 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-all shadow-md shadow-aurora-gold/20 flex items-center gap-1.5 whitespace-nowrap">
+                  class="px-4 py-2.5 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-all shadow-md shadow-aurora-gold/20 flex items-center gap-1.5 whitespace-nowrap">
                   <span>Try It Free</span>
                   <span>→</span>
                 </button>

@@ -37,12 +37,12 @@ import { CurrencyService } from '../../core/services/currency.service';
           <!-- Brand Logo -->
           <div class="flex-shrink-0 flex items-center gap-3">
             <a routerLink="/" class="group flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-aurora-card/80 border border-aurora-gold/40 flex items-center justify-center p-1.5 shadow-lg shadow-aurora-gold/15 group-hover:border-aurora-gold group-hover:scale-105 transition-all duration-300">
-                <img src="assets/logo-mark.svg" alt="Aurora Atelier Artisanal" class="w-full h-full object-contain" />
+              <div class="w-11 h-11 rounded-xl bg-white border border-white/80 flex items-center justify-center p-1 shadow-lg shadow-black/30 group-hover:ring-2 group-hover:ring-aurora-crimson group-hover:scale-105 transition-all duration-300">
+                <img src="assets/logo-mark.png?v=20261129" alt="Aurora Atelier Artisanal" class="w-full h-full object-contain" />
               </div>
               <div class="flex flex-col">
-                <span class="font-serif text-2xl font-bold tracking-[0.25em] text-white group-hover:text-aurora-gold transition-colors">AURORA</span>
-                <span class="text-[9px] uppercase tracking-[0.3em] text-aurora-gold/90 -mt-1 font-sans font-medium">ATELIER ARTISANAL</span>
+                <span class="font-serif text-2xl font-bold tracking-[0.25em] text-white group-hover:text-aurora-crimsonLight transition-colors">AURORA</span>
+                <span class="text-[9px] uppercase tracking-[0.3em] text-aurora-crimsonLight -mt-1 font-sans font-semibold">ATELIER ARTISANAL</span>
               </div>
             </a>
           </div>
@@ -54,7 +54,7 @@ import { CurrencyService } from '../../core/services/currency.service';
             <a routerLink="/catalog" [queryParams]="{category: 'abstract'}" class="text-aurora-sand/80 hover:text-aurora-gold transition-colors py-1">Abstract</a>
             <a routerLink="/catalog" [queryParams]="{category: 'animals'}" class="text-aurora-sand/80 hover:text-aurora-gold transition-colors py-1">Animals</a>
             <a routerLink="/catalog" [queryParams]="{category: 'people'}" class="text-aurora-sand/80 hover:text-aurora-gold transition-colors py-1">People</a>
-            <a *ngIf="authService.currentUser()?.role === 'ROLE_ADMIN'" routerLink="/admin/analytics" class="px-3 py-1 rounded-full bg-aurora-card border border-aurora-gold/60 text-xs font-semibold text-aurora-gold hover:bg-aurora-gold hover:text-aurora-darker transition-all flex items-center gap-1.5 shadow-sm">
+            <a *ngIf="authService.currentUser()?.role === 'ROLE_ADMIN'" routerLink="/admin/analytics" class="px-3 py-1 rounded-full bg-aurora-card border border-aurora-gold/60 text-xs font-semibold text-white hover:bg-aurora-gold hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
               <span class="w-1.5 h-1.5 rounded-full bg-aurora-gold animate-ping"></span>
               <span>Director Portal</span>
             </a>
@@ -125,7 +125,7 @@ import { CurrencyService } from '../../core/services/currency.service';
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              <span *ngIf="cartService.itemCount() > 0" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-aurora-gold text-aurora-darker text-[11px] font-bold flex items-center justify-center shadow-lg animate-bounce">
+              <span *ngIf="cartService.itemCount() > 0" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-aurora-gold text-white text-[11px] font-bold flex items-center justify-center shadow-lg animate-bounce">
                 {{ cartService.itemCount() }}
               </span>
             </button>
@@ -141,7 +141,7 @@ import { CurrencyService } from '../../core/services/currency.service';
         <a routerLink="/catalog" [queryParams]="{category: 'abstract'}" (click)="mobileMenuOpen = false" class="block py-2 text-sm text-aurora-sand/70 pl-3 border-l-2 border-aurora-gold/40">Abstract Masks</a>
         <a routerLink="/catalog" [queryParams]="{category: 'animals'}" (click)="mobileMenuOpen = false" class="block py-2 text-sm text-aurora-sand/70 pl-3 border-l-2 border-aurora-gold/40">Animal Spirit Masks</a>
         <a routerLink="/catalog" [queryParams]="{category: 'people'}" (click)="mobileMenuOpen = false" class="block py-2 text-sm text-aurora-sand/70 pl-3 border-l-2 border-aurora-gold/40">People &amp; Ancestral Masks</a>
-        <a routerLink="/my-orders" (click)="mobileMenuOpen = false" class="block py-2 text-base font-medium text-amber-400 hover:text-amber-300">My Orders &amp; DHL Tracking</a>
+        <a routerLink="/my-orders" (click)="mobileMenuOpen = false" class="block py-2 text-base font-medium text-aurora-crimsonLight hover:text-white">My Orders &amp; DHL Tracking</a>
         <a *ngIf="authService.currentUser()?.role === 'ROLE_ADMIN'" routerLink="/admin/analytics" (click)="mobileMenuOpen = false" class="block py-2 text-sm text-aurora-gold font-semibold">Atelier Director Portal</a>
       </div>
     </header>

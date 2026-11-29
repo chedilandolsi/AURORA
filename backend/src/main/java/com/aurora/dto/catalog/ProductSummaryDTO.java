@@ -26,6 +26,7 @@ public class ProductSummaryDTO {
     private Integer discountPercentage;
     private Integer stockQuantity;
     private Boolean isFeatured;
+    private Boolean isCategoryCover;
     private String primaryImageUrl;
     private Long categoryId;
     private String categoryName;

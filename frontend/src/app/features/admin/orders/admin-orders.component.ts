@@ -89,7 +89,7 @@ import { OrderResponse, OrderStatus, TrackingResponse } from '../../../core/mode
             (click)="selectFilter(null)"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
             [class.bg-aurora-gold]="activeFilter === null"
-            [class.text-aurora-darker]="activeFilter === null"
+            [class.text-white]="activeFilter === null"
             [class.text-aurora-sand]="activeFilter !== null"
             [class.hover:text-white]="activeFilter !== null">
             All ({{ allOrders.length }})

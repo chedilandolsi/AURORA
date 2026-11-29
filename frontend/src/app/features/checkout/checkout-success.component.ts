@@ -97,7 +97,7 @@ import { OrderResponse } from '../../core/models/order.models';
           <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-aurora-border/60">
             <a 
               routerLink="/my-orders" 
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-aurora-gold text-aurora-darker text-xs font-bold uppercase tracking-wider hover:bg-aurora-goldLight transition-colors text-center shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-aurora-gold text-white text-xs font-bold uppercase tracking-wider hover:bg-aurora-goldLight transition-colors text-center shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
               <span>Track in My Orders</span>
               <span>→</span>
             </a>

@@ -67,6 +67,10 @@ public class Product {
     @Builder.Default
     private Boolean isFeatured = false;
 
+    @Column(name = "is_category_cover", nullable = false)
+    @Builder.Default
+    private Boolean isCategoryCover = false;
+
     @Column(name = "is_active", nullable = false)
     @Builder.Default
     private Boolean isActive = true;

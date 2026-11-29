@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -17,4 +19,6 @@ public class CategoryDTO {
     private String imageUrl;
     private Integer displayOrder;
     private Integer productCount;
+    private UUID coverProductId;
+    private String coverProductName;
 }

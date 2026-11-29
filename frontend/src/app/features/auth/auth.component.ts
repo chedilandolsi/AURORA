@@ -14,10 +14,10 @@ import { AuthService } from '../../core/services/auth.service';
         
         <!-- Header -->
         <div class="text-center space-y-2">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-aurora-gold to-aurora-terracotta flex items-center justify-center mx-auto shadow-lg shadow-aurora-gold/20">
-            <span class="font-serif font-bold text-white text-xl">A</span>
+          <div class="w-16 h-16 rounded-2xl bg-white border border-white/80 flex items-center justify-center p-2 mx-auto shadow-xl shadow-black/40 ring-2 ring-aurora-crimson/40">
+            <img src="assets/logo-mark.png?v=20261129" alt="Aurora Atelier Artisanal" class="w-full h-full object-contain" />
           </div>
-          <h2 class="font-serif text-2xl font-bold text-white">Collector Access</h2>
+          <h2 class="font-serif text-2xl font-bold text-white pt-1">Collector Access</h2>
           <p class="text-xs text-aurora-sand/60">Manage your orders and private atelier reservations</p>
         </div>
 
@@ -50,7 +50,7 @@ import { AuthService } from '../../core/services/auth.service';
             (click)="isLoginMode = true; errorMessage = ''"
             class="flex-1 py-2 text-xs font-semibold rounded-lg transition-colors"
             [class.bg-aurora-gold]="isLoginMode"
-            [class.text-aurora-darker]="isLoginMode"
+            [class.text-white]="isLoginMode"
             [class.text-aurora-sand]="!isLoginMode"
             [class.opacity-70]="!isLoginMode">
             Sign In
@@ -60,7 +60,7 @@ import { AuthService } from '../../core/services/auth.service';
             (click)="isLoginMode = false; errorMessage = ''"
             class="flex-1 py-2 text-xs font-semibold rounded-lg transition-colors"
             [class.bg-aurora-gold]="!isLoginMode"
-            [class.text-aurora-darker]="!isLoginMode"
+            [class.text-white]="!isLoginMode"
             [class.text-aurora-sand]="isLoginMode"
             [class.opacity-70]="isLoginMode">
             Create Account
@@ -106,7 +106,7 @@ import { AuthService } from '../../core/services/auth.service';
           <button 
             type="submit" 
             [disabled]="loading"
-            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-wider hover:brightness-105 transition-all shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center justify-center gap-2">
             <span *ngIf="!loading">Sign In</span>
             <span *ngIf="loading">Authenticating...</span>
           </button>
@@ -144,7 +144,7 @@ import { AuthService } from '../../core/services/auth.service';
           <button 
             type="submit" 
             [disabled]="loading"
-            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-wider hover:brightness-105 transition-all shadow-lg shadow-aurora-gold/20 flex items-center justify-center gap-2">
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center justify-center gap-2">
             <span *ngIf="!loading">Register Account</span>
             <span *ngIf="loading">Creating Account...</span>
           </button>

@@ -13,7 +13,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
   imports: [CommonModule, RouterLink, ImageUrlPipe],
   template: `
     <!-- Top Seasonal Promotion Banner -->
-    <div class="bg-gradient-to-r from-aurora-terracotta via-amber-700 to-aurora-terracotta text-white py-2.5 px-4 text-center text-xs font-medium tracking-wider shadow-inner">
+    <div class="bg-gradient-to-r from-[#8f1326] via-aurora-crimson to-[#8f1326] text-white py-2.5 px-4 text-center text-xs font-medium tracking-wider shadow-inner">
       <div class="max-w-7xl mx-auto flex items-center justify-center gap-3">
         <span class="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">Seasonal Privilege</span>
         <span>Enjoy <strong>up to 30% off</strong> curated artisanal masks for international collectors. Direct DHL Express to USA &amp; Europe.</span>
@@ -27,8 +27,8 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <img 
           src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=2000&q=85" 
           alt="Artisanal Tunisian olive wood mask carving" 
-          class="w-full h-full object-cover object-center opacity-30 filter brightness-75 scale-105 animate-pulse duration-1000" />
-        <div class="absolute inset-0 bg-gradient-to-t from-aurora-darker via-aurora-dark/80 to-transparent"></div>
+          class="w-full h-full object-cover object-center opacity-25 filter brightness-75 scale-105 animate-pulse duration-1000" />
+        <div class="absolute inset-0 bg-gradient-to-t from-aurora-darker via-aurora-dark/85 to-aurora-navy/50"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-aurora-darker via-transparent to-aurora-darker"></div>
       </div>
 
@@ -36,15 +36,15 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
       <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
         
         <!-- Atelier Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-aurora-gold/30 bg-aurora-card/80 backdrop-blur-md mb-8">
-          <span class="w-2 h-2 rounded-full bg-aurora-gold"></span>
-          <span class="text-xs uppercase tracking-[0.25em] text-aurora-gold font-semibold">Tunisian Artisanal Heritage</span>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-aurora-crimson/40 bg-aurora-card/85 backdrop-blur-md mb-8">
+          <span class="w-2 h-2 rounded-full bg-aurora-crimson"></span>
+          <span class="text-xs uppercase tracking-[0.25em] text-white font-semibold">Tunisian Artisanal Heritage</span>
         </div>
 
         <!-- Grand Title -->
         <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-6">
           Sculpted by Centuries.<br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora-gold via-amber-200 to-aurora-goldLight">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-rose-200 to-aurora-crimsonLight">
             Carved with Soul.
           </span>
         </h1>
@@ -58,13 +58,13 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a 
             routerLink="/catalog" 
-            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-aurora-gold via-amber-400 to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-gold/20 transition-all transform hover:-translate-y-0.5">
+            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-crimson/30 transition-all transform hover:-translate-y-0.5">
             Explore Masterpieces
           </a>
           <a 
             routerLink="/catalog" 
             [queryParams]="{category: 'people'}"
-            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-aurora-card/80 hover:bg-aurora-card border border-aurora-border hover:border-aurora-gold/50 text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all">
+            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-aurora-card/80 hover:bg-aurora-card border border-aurora-border hover:border-aurora-crimson/60 text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all">
             People &amp; Ancestral Masks
           </a>
         </div>
@@ -115,10 +115,11 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
             
             <div class="h-64 relative overflow-hidden">
               <img 
-                [src]="cat.imageUrl" 
+                [src]="cat.imageUrl | imageUrl" 
                 [alt]="cat.name" 
+                (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80'"
                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div class="absolute inset-0 bg-gradient-to-t from-aurora-card via-aurora-card/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-aurora-card via-aurora-card/25 to-transparent"></div>
               
               <div class="absolute bottom-4 left-4 right-4">
                 <h3 class="font-serif text-xl font-bold text-white group-hover:text-aurora-gold transition-colors">{{ cat.name }}</h3>
@@ -167,7 +168,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 (click)="activeSaleCategory = 'all'"
                 class="px-3 py-1.5 rounded-lg font-medium transition-all"
                 [class.bg-aurora-gold]="activeSaleCategory === 'all'"
-                [class.text-aurora-darker]="activeSaleCategory === 'all'"
+                [class.text-white]="activeSaleCategory === 'all'"
                 [class.text-aurora-sand]="activeSaleCategory !== 'all'">
                 All Offers ({{ onSaleProducts.length }})
               </button>
@@ -176,7 +177,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                 (click)="activeSaleCategory = cat.slug"
                 class="px-3 py-1.5 rounded-lg font-medium transition-all"
                 [class.bg-aurora-gold]="activeSaleCategory === cat.slug"
-                [class.text-aurora-darker]="activeSaleCategory === cat.slug"
+                [class.text-white]="activeSaleCategory === cat.slug"
                 [class.text-aurora-sand]="activeSaleCategory !== cat.slug">
                 {{ cat.name }}
               </button>
@@ -220,7 +221,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
                 <!-- Animated Sale Badge -->
                 <div class="absolute top-3 left-3 z-10">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-gradient-to-r from-rose-600 via-red-500 to-amber-600 text-white shadow-lg shadow-rose-950/60 border border-white/20 animate-pulse">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-gradient-to-r from-aurora-crimsonDeep via-aurora-crimson to-aurora-crimsonLight text-white shadow-lg shadow-black/50 border border-white/20 animate-pulse">
                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.316.492-.533 1.035-.688 1.587a6.945 6.945 0 00-.28 1.34c-.11.834-.055 1.55.19 2.203.24.639.697 1.157 1.298 1.488.583.322 1.25.414 1.895.275.642-.14 1.21-.497 1.637-.998.423-.497.663-1.127.697-1.782.035-.653-.131-1.312-.486-1.874a7.962 7.962 0 00-1.986-2.034z" clip-rule="evenodd" />
                     </svg>
@@ -300,12 +301,11 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
                   type="button"
                   (click)="addToCartWithFeedback(product)"
                   [class.bg-emerald-600]="addedProductId === product.id"
-                  [class.text-white]="addedProductId === product.id"
+                  [class.text-white]="true"
                   [class.bg-gradient-to-r]="addedProductId !== product.id"
-                  [class.from-aurora-gold]="addedProductId !== product.id"
-                  [class.to-amber-500]="addedProductId !== product.id"
-                  [class.text-aurora-darker]="addedProductId !== product.id"
-                  class="px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md shadow-aurora-gold/10 hover:brightness-110">
+                  [class.from-aurora-crimson]="addedProductId !== product.id"
+                  [class.to-aurora-crimsonLight]="addedProductId !== product.id"
+                  class="px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-md shadow-aurora-crimson/20 hover:brightness-110">
                   <ng-container *ngIf="addedProductId !== product.id">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     <span>Add to Bag</span>
@@ -326,7 +326,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
     </section>
 
     <!-- Featured Masterpieces Section -->
-    <section class="py-24 bg-aurora-darker border-b border-aurora-border">
+    <section class="py-24 bg-aurora-dark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-2xl mx-auto mb-16">
@@ -398,7 +398,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
 
               <button 
                 (click)="cartService.addToCart(product)"
-                class="px-4 py-2.5 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-md shadow-aurora-gold/10">
+                class="px-4 py-2.5 rounded-xl bg-aurora-gold hover:bg-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-md shadow-aurora-gold/20">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -406,105 +406,6 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               </button>
             </div>
 
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- The Artisan Heritage Story Section -->
-    <section class="py-24 bg-aurora-dark relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          <div class="space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-aurora-gold/30 bg-aurora-card text-xs uppercase tracking-[0.2em] text-aurora-gold font-semibold">
-              Heritage Narrative
-            </div>
-            
-            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
-              The Soul of the Tunisian Olive Tree
-            </h2>
-            
-            <p class="text-sm text-aurora-sand/80 leading-relaxed">
-              In the Mediterranean heartlands of Tunisia, olive trees have stood watch for over three millennia. When trees naturally cease fruit bearing after three to five centuries, our master carvers respectfully harvest the ancient root burl.
-            </p>
-
-            <p class="text-sm text-aurora-sand/80 leading-relaxed">
-              Every mask is chiseled exclusively by hand using generational carbon gouges in the historic medina of Kairouan. No two pieces share the same grain, fissures, or honey-caramel hues. Finished solely with organic cold-pressed oil and desert beeswax.
-            </p>
-
-            <div class="grid grid-cols-2 gap-6 pt-4">
-              <div class="p-4 rounded-xl bg-aurora-card border border-aurora-border">
-                <div class="font-serif text-lg font-bold text-aurora-gold">Zero Deforestation</div>
-                <p class="text-xs text-aurora-sand/60 mt-1">Only salvaged, deceased, or non-producing heritage wood is sculpted.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-aurora-card border border-aurora-border">
-                <div class="font-serif text-lg font-bold text-aurora-gold">Direct Artisan Payout</div>
-                <p class="text-xs text-aurora-sand/60 mt-1">Wise-powered banking ensures 80% of net value reaches Tunisian master carvers.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Imagery Showcase -->
-          <div class="relative">
-            <div class="relative z-10 rounded-2xl overflow-hidden border border-aurora-border shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=85" 
-                alt="Master woodcarver at work in atelier" 
-                class="w-full h-[450px] object-cover" />
-            </div>
-            <div class="absolute -bottom-6 -right-6 w-64 h-64 rounded-2xl overflow-hidden border-2 border-aurora-gold shadow-2xl hidden sm:block z-20">
-              <img 
-                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=85" 
-                alt="Close-up of olive wood grain texture" 
-                class="w-full h-full object-cover" />
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- International Testimonials -->
-    <section class="py-20 bg-aurora-darker border-t border-aurora-border">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <span class="text-xs uppercase tracking-[0.25em] text-aurora-gold font-semibold">Collector Perspectives</span>
-        <h2 class="font-serif text-3xl font-bold text-white mt-2 mb-12">Adorning Homes Across the Globe</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-          <div class="p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4">
-            <div class="text-amber-400 flex gap-1">★★★★★</div>
-            <p class="text-xs text-aurora-sand/80 leading-relaxed italic">
-              "The Guardian of Matmata arrived in Manhattan via DHL in just 4 days. The depth of the olive grain in ambient evening light is breathtaking. You can smell the natural beeswax finish."
-            </p>
-            <div class="pt-2 border-t border-aurora-border/40">
-              <div class="font-serif text-sm font-semibold text-white">Julian V.</div>
-              <div class="text-[11px] text-aurora-gold">Architect • New York, USA</div>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4">
-            <div class="text-amber-400 flex gap-1">★★★★★</div>
-            <p class="text-xs text-aurora-sand/80 leading-relaxed italic">
-              "An extraordinary collector centerpiece for our Paris salon. The authenticity certificate and artisan signature on the rear make it truly gallery caliber."
-            </p>
-            <div class="pt-2 border-t border-aurora-border/40">
-              <div class="font-serif text-sm font-semibold text-white">Claire &amp; Antoine B.</div>
-              <div class="text-[11px] text-aurora-gold">Interior Stylists • Paris, France</div>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-aurora-card border border-aurora-border space-y-4">
-            <div class="text-amber-400 flex gap-1">★★★★★</div>
-            <p class="text-xs text-aurora-sand/80 leading-relaxed italic">
-              "Smooth payment via Stripe and Wise payout assurance that local Tunisian craftsmen are fairly compensated made this purchase deeply meaningful."
-            </p>
-            <div class="pt-2 border-t border-aurora-border/40">
-              <div class="font-serif text-sm font-semibold text-white">Marcus H.</div>
-              <div class="text-[11px] text-aurora-gold">Design Collector • London, UK</div>
-            </div>
           </div>
         </div>
 
@@ -590,7 +491,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <button 
                 type="button"
                 (click)="addToCartWithFeedback(quickViewProduct); closeQuickView()"
-                class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-aurora-gold to-amber-500 hover:brightness-110 text-aurora-darker font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-aurora-gold/20 transition-all">
+                class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-aurora-crimson to-aurora-crimsonLight hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-aurora-crimson/25 transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                 <span>Add to Atelier Bag</span>
               </button>

@@ -32,7 +32,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
             (click)="selectRange(r.value)"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200"
             [class.bg-aurora-gold]="selectedRange === r.value"
-            [class.text-aurora-darker]="selectedRange === r.value"
+            [class.text-white]="selectedRange === r.value"
             [class.shadow-md]="selectedRange === r.value"
             [class.text-aurora-sand]="selectedRange !== r.value"
             [class.opacity-70]="selectedRange !== r.value"
@@ -55,7 +55,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           
           <!-- Card 1: Total Revenue -->
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-aurora-card via-aurora-card to-amber-950/20 border border-aurora-gold/40 shadow-xl relative overflow-hidden group">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-aurora-card via-aurora-card to-aurora-crimson/15 border border-aurora-gold/40 shadow-xl relative overflow-hidden group">
             <div class="flex items-center justify-between text-xs text-aurora-gold mb-2 font-medium">
               <span>Total Revenue</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-aurora-gold/20 font-mono font-semibold">SETTLED</span>
@@ -146,7 +146,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
                   [src]="summary.mostSoldProduct.primaryImageUrl || 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80'" 
                   [alt]="summary.mostSoldProduct.productName"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-aurora-gold text-aurora-darker font-mono font-bold text-[9px]">
+                <div class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-aurora-gold text-white font-mono font-bold text-[9px]">
                   #1 BESTSELLER
                 </div>
               </div>
@@ -177,7 +177,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
               </div>
               <a 
                 routerLink="/admin/products"
-                class="px-4 py-2 rounded-xl bg-aurora-gold/15 hover:bg-aurora-gold hover:text-aurora-darker text-aurora-gold text-xs font-semibold border border-aurora-gold/40 transition-all duration-200">
+                class="px-4 py-2 rounded-xl bg-aurora-gold/15 hover:bg-aurora-gold hover:text-white text-aurora-gold text-xs font-semibold border border-aurora-gold/40 transition-all duration-200">
                 Manage Stock
               </a>
             </div>
@@ -205,7 +205,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
             </div>
             <a 
               routerLink="/admin/products"
-              class="px-4 py-2.5 rounded-xl bg-aurora-gold text-aurora-darker text-xs font-bold hover:bg-white transition-all shadow-md shrink-0">
+              class="px-4 py-2.5 rounded-xl bg-aurora-gold text-white text-xs font-bold hover:bg-aurora-goldLight transition-all shadow-md shrink-0">
               Browse Mask Catalog
             </a>
           </div>
@@ -405,7 +405,7 @@ import { AnalyticsSummary, RevenueTrendPoint } from '../../../core/models/admin.
             <div class="mt-5 flex items-center gap-3">
               <a 
                 routerLink="/admin/products"
-                class="px-4 py-2 rounded-xl bg-aurora-gold text-aurora-darker text-xs font-semibold hover:bg-white transition-all shadow-md">
+                class="px-4 py-2 rounded-xl bg-aurora-gold text-white text-xs font-semibold hover:bg-aurora-goldLight transition-all shadow-md">
                 Manage Inventory
               </a>
               <button 

@@ -6,6 +6,8 @@ export interface Category {
   imageUrl: string;
   displayOrder: number;
   productCount: number;
+  coverProductId?: string | null;
+  coverProductName?: string | null;
 }
 
 export interface ProductImage {
@@ -30,6 +32,7 @@ export interface ProductSummary {
   discountPercentage: number;
   stockQuantity: number;
   isFeatured: boolean;
+  isCategoryCover?: boolean;
   isActive?: boolean;
   primaryImageUrl: string;
   categoryId: number;

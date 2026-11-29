@@ -73,6 +73,11 @@ public class AdminProductService {
             slug = baseSlug + "-" + count++;
         }
 
+        boolean setAsCategoryCover = Boolean.TRUE.equals(request.getIsCategoryCover());
+        if (setAsCategoryCover) {
+            productRepository.clearCategoryCoverByCategoryId(category.getId());
+        }
+
         Product product = Product.builder()
                 .category(category)
                 .name(request.getName().trim())
@@ -87,6 +92,7 @@ public class AdminProductService {
                 .discountPercentage(request.getDiscountPercentage() != null ? request.getDiscountPercentage() : 0)
                 .stockQuantity(request.getStockQuantity())
                 .isFeatured(request.getIsFeatured() != null ? request.getIsFeatured() : false)
+                .isCategoryCover(setAsCategoryCover)
                 .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .artisanNotes(request.getArtisanNotes())
                 .images(new ArrayList<>())
@@ -167,6 +173,15 @@ public class AdminProductService {
         }
         if (request.getIsFeatured() != null) {
             product.setIsFeatured(request.getIsFeatured());
+        }
+        boolean willBeCategoryCover = request.getIsCategoryCover() != null
+                ? Boolean.TRUE.equals(request.getIsCategoryCover())
+                : Boolean.TRUE.equals(product.getIsCategoryCover());
+        if (willBeCategoryCover) {
+            productRepository.clearCategoryCoverByCategoryIdExcluding(product.getCategory().getId(), product.getId());
+        }
+        if (request.getIsCategoryCover() != null) {
+            product.setIsCategoryCover(Boolean.TRUE.equals(request.getIsCategoryCover()));
         }
         if (request.getIsActive() != null) {
             product.setIsActive(request.getIsActive());

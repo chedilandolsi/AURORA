@@ -26,7 +26,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
 
         <button 
           (click)="openCreateModal()" 
-          class="px-5 py-3 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-wider hover:brightness-105 transition-all shadow-lg shadow-aurora-gold/20 flex items-center gap-2 self-start sm:self-auto">
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-aurora-gold to-aurora-goldLight text-white font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-aurora-gold/25 flex items-center gap-2 self-start sm:self-auto">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
@@ -105,9 +105,14 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
 
                 <!-- Category -->
                 <td class="py-3.5 px-4">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-aurora-darker border border-aurora-gold/30 text-aurora-gold">
-                    {{ product.categoryName }}
-                  </span>
+                  <div class="flex flex-col items-start gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-aurora-darker border border-aurora-gold/40 text-white">
+                      {{ product.categoryName }}
+                    </span>
+                    <span *ngIf="product.isCategoryCover" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-aurora-crimson/20 border border-aurora-crimson/60 text-rose-200">
+                      ★ Main Category Cover
+                    </span>
+                  </div>
                 </td>
 
                 <!-- Wood & Dimensions -->
@@ -186,7 +191,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
             </div>
             <p class="font-serif text-sm font-semibold text-white">No masks found in atelier inventory</p>
             <p class="text-xs text-aurora-sand/60 mt-1">No items match your filter, or the catalog is awaiting its first handcrafted mask.</p>
-            <button (click)="openCreateModal()" class="mt-4 px-4 py-2 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs">
+            <button (click)="openCreateModal()" class="mt-4 px-4 py-2 rounded-xl bg-aurora-gold text-white font-bold text-xs">
               Catalog First Mask
             </button>
           </div>
@@ -347,7 +352,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
                       
                       <div class="relative w-full h-24 rounded-lg overflow-hidden bg-black/40">
                         <img [src]="url | imageUrl" alt="Mask Angle" class="w-full h-full object-cover" />
-                        <span *ngIf="i === 0" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-aurora-gold text-aurora-darker font-bold text-[9px] uppercase tracking-wider shadow">
+                        <span *ngIf="i === 0" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-aurora-gold text-white font-bold text-[9px] uppercase tracking-wider shadow">
                           Primary
                         </span>
                       </div>
@@ -429,16 +434,32 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
               </div>
             </div>
 
-            <!-- Featured Checkbox -->
-            <div class="flex items-center gap-3 pt-2">
-              <label class="flex items-center gap-2 cursor-pointer text-xs text-white">
-                <input type="checkbox" formControlName="isFeatured" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
-                <span>Feature in Homepage Spotlight</span>
-              </label>
+            <!-- Visibility & Homepage Placement Toggles -->
+            <div class="space-y-3 pt-2">
+              <div class="flex flex-wrap items-center gap-6">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-white">
+                  <input type="checkbox" formControlName="isFeatured" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
+                  <span>Feature in Homepage Spotlight</span>
+                </label>
 
-              <label class="flex items-center gap-2 cursor-pointer text-xs text-white ml-6">
-                <input type="checkbox" formControlName="isActive" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
-                <span>Active in Public Store</span>
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-white">
+                  <input type="checkbox" formControlName="isActive" class="rounded bg-aurora-darker border-aurora-border text-aurora-gold focus:ring-0" />
+                  <span>Active in Public Store</span>
+                </label>
+              </div>
+
+              <!-- Category Cover Selection ("Curation 3 Mask Lineages") -->
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-aurora-darker/80 border border-aurora-crimson/40 hover:border-aurora-crimson cursor-pointer transition-colors">
+                <input
+                  type="checkbox"
+                  formControlName="isCategoryCover"
+                  class="mt-0.5 w-4 h-4 rounded bg-aurora-card border-aurora-border text-aurora-crimson accent-[#cb203a] focus:ring-0" />
+                <div>
+                  <span class="block text-xs font-semibold text-white">Set as main cover for this category</span>
+                  <span class="block text-[11px] text-aurora-sand/60 mt-0.5">
+                    Displays this mask as the featured cover image under &ldquo;3 Mask Lineages&rdquo; on the homepage (automatically unsets any previous cover in the same category).
+                  </span>
+                </div>
               </label>
             </div>
 
@@ -453,7 +474,7 @@ import { ImageUrlPipe } from '../../../core/pipes/image-url.pipe';
               <button 
                 type="submit" 
                 [disabled]="productForm.invalid || saving"
-                class="px-6 py-2.5 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors disabled:opacity-50">
+                class="px-6 py-2.5 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider hover:bg-aurora-goldLight transition-colors disabled:opacity-50">
                 <span *ngIf="!saving">{{ editingProduct ? 'Save Changes' : 'Catalog Mask' }}</span>
                 <span *ngIf="saving">Saving...</span>
               </button>
@@ -502,6 +523,7 @@ export class ProductManagementComponent implements OnInit {
     stockQuantity: [5, [Validators.required, Validators.min(0)]],
     imageUrl: ['https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85'],
     isFeatured: [false],
+    isCategoryCover: [false],
     isActive: [true]
   });
 
@@ -627,6 +649,7 @@ export class ProductManagementComponent implements OnInit {
       stockQuantity: 5,
       imageUrl: '',
       isFeatured: false,
+      isCategoryCover: false,
       isActive: true
     });
     this.showModal = true;
@@ -652,7 +675,8 @@ export class ProductManagementComponent implements OnInit {
       stockQuantity: product.stockQuantity,
       imageUrl: product.primaryImageUrl,
       isFeatured: product.isFeatured,
-      isActive: product.isActive
+      isCategoryCover: !!product.isCategoryCover,
+      isActive: product.isActive ?? true
     });
     this.showModal = true;
   }
@@ -683,6 +707,7 @@ export class ProductManagementComponent implements OnInit {
       discountPercentage: formVal.discountPercentage ? Number(formVal.discountPercentage) : 0,
       stockQuantity: Number(formVal.stockQuantity),
       isFeatured: !!formVal.isFeatured,
+      isCategoryCover: !!formVal.isCategoryCover,
       isActive: !!formVal.isActive,
       imageUrls: this.uploadedImageUrls.length > 0 ? this.uploadedImageUrls : (formVal.imageUrl ? [formVal.imageUrl] : [])
     };

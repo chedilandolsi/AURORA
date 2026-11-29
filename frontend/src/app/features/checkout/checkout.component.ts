@@ -35,7 +35,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
         <div *ngIf="cartService.items().length === 0" class="text-center py-20 bg-aurora-card rounded-2xl border border-aurora-border p-8">
           <h3 class="font-serif text-xl text-white font-semibold">Your Atelier Cart is Empty</h3>
           <p class="text-xs text-aurora-sand/60 mt-2 mb-6">Select a handcrafted mask from our catalog to proceed with checkout.</p>
-          <a routerLink="/catalog" class="px-6 py-3 rounded-xl bg-aurora-gold text-aurora-darker font-bold text-xs uppercase tracking-wider">
+          <a routerLink="/catalog" class="px-6 py-3 rounded-xl bg-aurora-gold text-white font-bold text-xs uppercase tracking-wider">
             Explore Catalog
           </a>
         </div>
@@ -198,7 +198,7 @@ import { ImageUrlPipe } from '../../core/pipes/image-url.pipe';
               <button 
                 type="submit" 
                 [disabled]="submitting"
-                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-aurora-gold via-amber-400 to-aurora-goldLight text-aurora-darker font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-gold/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
+                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-aurora-crimson via-[#df2946] to-aurora-crimsonLight text-white font-bold text-xs uppercase tracking-[0.2em] hover:brightness-110 shadow-xl shadow-aurora-crimson/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
                 <ng-container *ngIf="!submitting">
                   <span>Pay {{ cartService.formattedTotal() }} via Stripe</span>
                 </ng-container>
